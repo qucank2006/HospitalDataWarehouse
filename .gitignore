@@ -1,0 +1,23 @@
+# Raw and processed data files (never commit source datasets)
+data/raw/
+data/processed/
+
+# Environment and secrets
+.env
+
+# Python artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+*.egg-info/
+
+# IDE and OS files
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Logs
+logs/
+*.log

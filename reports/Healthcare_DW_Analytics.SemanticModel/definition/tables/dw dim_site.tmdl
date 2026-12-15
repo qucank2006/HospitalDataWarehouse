@@ -1,0 +1,211 @@
+table 'dw dim_site'
+	lineageTag: 72d4a3ee-3158-4d1a-b1d5-311b154d8b71
+
+	column site_key
+		dataType: int64
+		formatString: 0
+		lineageTag: c81b8128-86ab-4566-8dad-e77738653f7f
+		summarizeBy: none
+		sourceColumn: site_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column bphc_assigned_number
+		dataType: string
+		lineageTag: 6b851377-e3f3-421c-87de-afc2383ffa64
+		summarizeBy: none
+		sourceColumn: bphc_assigned_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column site_name
+		dataType: string
+		lineageTag: 9f94a209-c7ad-472a-9f35-b62bd190f1b8
+		summarizeBy: none
+		sourceColumn: site_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column site_address
+		dataType: string
+		lineageTag: 94c3f1f2-0f65-4faa-8adc-311f7d64a3ee
+		summarizeBy: none
+		sourceColumn: site_address
+
+		annotation SummarizationSetBy = Automatic
+
+	column site_city
+		dataType: string
+		lineageTag: f0a68aee-bcc9-4f47-ab1e-71bbcb20e3d3
+		summarizeBy: none
+		sourceColumn: site_city
+
+		annotation SummarizationSetBy = Automatic
+
+	column site_state_abbr
+		dataType: string
+		lineageTag: fdbd2af8-a288-4d53-b6fe-2ca7b4baec70
+		summarizeBy: none
+		sourceColumn: site_state_abbr
+
+		annotation SummarizationSetBy = Automatic
+
+	column site_postal_code
+		dataType: string
+		lineageTag: 5543d7b4-c1a3-4500-ad22-930e29980397
+		summarizeBy: none
+		sourceColumn: site_postal_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column site_telephone
+		dataType: string
+		lineageTag: a5cbffeb-5383-4702-b582-2a79dd6b6318
+		summarizeBy: none
+		sourceColumn: site_telephone
+
+		annotation SummarizationSetBy = Automatic
+
+	column site_web_address
+		dataType: string
+		lineageTag: 935e87ab-2001-43e4-a9de-cf3c2d7bdcbf
+		summarizeBy: none
+		sourceColumn: site_web_address
+
+		annotation SummarizationSetBy = Automatic
+
+	column site_status_desc
+		dataType: string
+		lineageTag: eb040be4-a8cf-4b04-9ce5-927501c081aa
+		summarizeBy: none
+		sourceColumn: site_status_desc
+
+		annotation SummarizationSetBy = Automatic
+
+	column location_type_desc
+		dataType: string
+		lineageTag: 23e97533-c9c0-4384-b5f9-4c5e36919e5f
+		summarizeBy: none
+		sourceColumn: location_type_desc
+
+		annotation SummarizationSetBy = Automatic
+
+	column site_type_desc
+		dataType: string
+		lineageTag: cbc280c5-8e71-46d1-b1e1-ecd6d6be9f65
+		summarizeBy: none
+		sourceColumn: site_type_desc
+
+		annotation SummarizationSetBy = Automatic
+
+	column location_setting_desc
+		dataType: string
+		lineageTag: d45b440f-0d75-4a74-90c4-9d136a9e7b64
+		summarizeBy: none
+		sourceColumn: location_setting_desc
+
+		annotation SummarizationSetBy = Automatic
+
+	column operational_schedule_id
+		dataType: string
+		lineageTag: ae83b265-3c4d-4d97-91f1-2a9c43ab8cae
+		summarizeBy: none
+		sourceColumn: operational_schedule_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column operational_schedule_desc
+		dataType: string
+		lineageTag: 8497efd5-69db-472e-a6a6-2cba3fbf7684
+		summarizeBy: none
+		sourceColumn: operational_schedule_desc
+
+		annotation SummarizationSetBy = Automatic
+
+	column operating_calendar_id
+		dataType: string
+		lineageTag: df62f33c-46f8-44e1-93ac-8a10c5395747
+		summarizeBy: none
+		sourceColumn: operating_calendar_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column operating_calendar_desc
+		dataType: string
+		lineageTag: 7c313265-e2f4-4af0-87e4-ad64c7750de3
+		summarizeBy: none
+		sourceColumn: operating_calendar_desc
+
+		annotation SummarizationSetBy = Automatic
+
+	column fqhc_npi_number
+		dataType: string
+		lineageTag: 6fb97fc5-e591-438a-b4be-ff6bc0a3d8e9
+		summarizeBy: none
+		sourceColumn: fqhc_npi_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column fqhc_medicare_billing_number
+		dataType: string
+		lineageTag: 101f470b-410f-42be-8c25-c2bc22409198
+		summarizeBy: none
+		sourceColumn: fqhc_medicare_billing_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column congressional_district_code
+		dataType: string
+		lineageTag: f1da23b2-c887-40d2-8f48-ddc9f6d0aced
+		summarizeBy: none
+		sourceColumn: congressional_district_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column longitude
+		dataType: double
+		lineageTag: cfde3331-c79b-41ca-b171-16cb8918b962
+		dataCategory: Longitude
+		summarizeBy: sum
+		sourceColumn: longitude
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column latitude
+		dataType: double
+		lineageTag: 7c9bd6e8-4422-476d-b411-59ee3a2fbafb
+		dataCategory: Latitude
+		summarizeBy: sum
+		sourceColumn: latitude
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column created_at
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: b953aaa2-fdbc-4ee2-9565-c86283de7734
+		summarizeBy: none
+		sourceColumn: created_at
+
+		variation Variation
+			isDefault
+			relationship: 80b3ab2a-6658-43ff-9b79-e434c9edfdd1
+			defaultHierarchy: LocalDateTable_979d4bae-f897-4e6a-bbd4-d655c3646712.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'dw dim_site' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("127.0.0.1:5432", "healthcare_dw"),
+				    dw_dim_site = Source{[Schema="dw",Item="dim_site"]}[Data]
+				in
+				    dw_dim_site
+
+	annotation PBI_ResultType = Table
+

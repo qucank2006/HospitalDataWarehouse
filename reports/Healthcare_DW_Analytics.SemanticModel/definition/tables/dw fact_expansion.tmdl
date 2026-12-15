@@ -1,0 +1,138 @@
+table 'dw fact_expansion'
+	lineageTag: 1cac9668-308f-4d60-9273-7d97158764b2
+
+	measure 'Cumulative Sites Added' =
+			VAR MaxYear = MAX('dw dim_calendar'[year])
+			RETURN
+			IF(
+			    ISBLANK(MaxYear) || MaxYear < 1966,
+			    BLANK(),
+			    CALCULATE(
+			        [Sites Added],
+			        FILTER(
+			            ALL('dw dim_calendar'[year]),
+			            'dw dim_calendar'[year] >= 1966 && 'dw dim_calendar'[year] <= MaxYear
+			        )
+			    )
+			)
+		formatString: #,##0
+		lineageTag: aa11bb22-cc33-4dd4-ee55-ff6677889900
+
+	measure 'First Addition Year' =
+			CALCULATE(
+			    MIN('dw dim_calendar'[year]),
+			    'dw fact_expansion',
+			    'dw dim_calendar'[year] > 0
+			)
+		formatString: 0
+		lineageTag: bb22cc33-dd44-4ee5-ff66-778899001122
+
+	measure 'Latest Addition Year' =
+			CALCULATE(
+			    MAX('dw dim_calendar'[year]),
+			    'dw fact_expansion',
+			    'dw dim_calendar'[year] > 0
+			)
+		formatString: 0
+		lineageTag: cc33dd44-ee55-4ff6-0077-889900112233
+
+	measure 'Peak Expansion Year' =
+			VAR YearTable =
+			    SUMMARIZE(
+			        FILTER(ALL('dw dim_calendar'[year]), 'dw dim_calendar'[year] > 0),
+			        'dw dim_calendar'[year],
+			        "Added", [Sites Added]
+			    )
+			VAR TopRow = TOPN(1, YearTable, [Added], DESC, 'dw dim_calendar'[year], DESC)
+			RETURN
+			MAXX(TopRow, 'dw dim_calendar'[year])
+		formatString: 0
+		lineageTag: dd44ee55-ff66-4077-1188-990011223344
+
+	measure 'Sites Added 2015-2024' =
+			CALCULATE(
+			    [Sites Added],
+			    'dw dim_calendar'[year] >= 2015 && 'dw dim_calendar'[year] <= 2024
+			)
+		formatString: #,##0
+		lineageTag: ee55ff66-0077-4188-2299-001122334455
+
+	column expansion_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 32109976-6b31-472a-97ae-f8e9483b8350
+		summarizeBy: sum
+		sourceColumn: expansion_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column site_key
+		dataType: int64
+		formatString: 0
+		lineageTag: f3a5ab51-f569-4f4b-8b36-44b72ab486cb
+		summarizeBy: none
+		sourceColumn: site_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column health_center_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 9a503cf0-1aee-4738-8e57-62fabb7aada0
+		summarizeBy: none
+		sourceColumn: health_center_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column region_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 570107a9-9a7c-4b8b-8fbb-3f8b440f998b
+		summarizeBy: none
+		sourceColumn: region_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column added_date_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 66993889-a7cc-4f74-b303-aca444aff458
+		summarizeBy: none
+		sourceColumn: added_date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column sites_added_count
+		dataType: int64
+		formatString: 0
+		lineageTag: bdc83896-c3bd-424d-84c9-4147cd8e53c7
+		summarizeBy: sum
+		sourceColumn: sites_added_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column loaded_at
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: e39b3c7d-bf05-42ab-bb73-c9a4087f1b80
+		summarizeBy: none
+		sourceColumn: loaded_at
+
+		variation Variation
+			isDefault
+			relationship: fd8c1769-0a54-42f4-b7c1-e212582df6b7
+			defaultHierarchy: LocalDateTable_40e5070b-c532-4be9-96b4-5bb49db20a54.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'dw fact_expansion' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("127.0.0.1:5432", "healthcare_dw"),
+				    dw_fact_expansion = Source{[Schema="dw",Item="fact_expansion"]}[Data]
+				in
+				    dw_fact_expansion
+
+	annotation PBI_ResultType = Table
+

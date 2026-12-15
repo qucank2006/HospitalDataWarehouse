@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Healthcare_DW_Analytics"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "25bcfd9b-8e93-4c69-9790-9ab7bd4fdca2"
+  }
+}

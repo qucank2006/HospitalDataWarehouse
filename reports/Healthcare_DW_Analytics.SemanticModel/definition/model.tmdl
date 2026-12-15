@@ -1,0 +1,38 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+/// Errors in queries that were loaded on 12/13/2026 9:36:44 PM.
+queryGroup 'Query Errors - 12/13/2026 9:36:44 PM'
+
+	annotation PBI_QueryGroupOrder = 0
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["dw dim_calendar","dw dim_health_center","dw dim_operator_type","dw dim_region","dw dim_site","dw fact_expansion","dw fact_site_snapshot"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table 'dw dim_calendar'
+ref table DateTableTemplate_27ce452b-2f1e-4a8e-8ad4-db67306a5717
+ref table LocalDateTable_0624cb0d-06dc-48f4-be6d-69708080db26
+ref table 'dw dim_health_center'
+ref table LocalDateTable_c5224bd8-a7d2-4e02-8bf1-02cbe1fad9df
+ref table 'dw dim_operator_type'
+ref table LocalDateTable_0cbfc1ce-8cb1-4118-9cf1-e63892354df0
+ref table 'dw dim_region'
+ref table LocalDateTable_f982709c-ca6e-4e28-906d-2eb74d0ce24e
+ref table 'dw dim_site'
+ref table LocalDateTable_979d4bae-f897-4e6a-bbd4-d655c3646712
+ref table 'dw fact_expansion'
+ref table LocalDateTable_40e5070b-c532-4be9-96b4-5bb49db20a54
+ref table 'dw fact_site_snapshot'
+ref table LocalDateTable_05a7143a-c43f-4afd-8eaf-31be8906dd76
+
+ref cultureInfo en-US
+

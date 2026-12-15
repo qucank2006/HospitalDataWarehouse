@@ -1,0 +1,94 @@
+relationship 1e5a4ee3-257d-40d8-9231-91e6e72187ee
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'dw dim_calendar'.full_date
+	toColumn: LocalDateTable_0624cb0d-06dc-48f4-be6d-69708080db26.Date
+
+relationship 80f376d7-dde2-42ed-924f-0bfbec0c0f8f
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'dw dim_health_center'.created_at
+	toColumn: LocalDateTable_c5224bd8-a7d2-4e02-8bf1-02cbe1fad9df.Date
+
+relationship 42f4ce90-b08e-4bf1-a139-6c50de87739d
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'dw dim_operator_type'.created_at
+	toColumn: LocalDateTable_0cbfc1ce-8cb1-4118-9cf1-e63892354df0.Date
+
+relationship e83a6318-ad0f-4283-9542-230de5fc3620
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'dw dim_region'.created_at
+	toColumn: LocalDateTable_f982709c-ca6e-4e28-906d-2eb74d0ce24e.Date
+
+relationship 80b3ab2a-6658-43ff-9b79-e434c9edfdd1
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'dw dim_site'.created_at
+	toColumn: LocalDateTable_979d4bae-f897-4e6a-bbd4-d655c3646712.Date
+
+relationship fd8c1769-0a54-42f4-b7c1-e212582df6b7
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'dw fact_expansion'.loaded_at
+	toColumn: LocalDateTable_40e5070b-c532-4be9-96b4-5bb49db20a54.Date
+
+relationship 2c010c89-92a7-456b-8718-56386b6c254c
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'dw fact_site_snapshot'.loaded_at
+	toColumn: LocalDateTable_05a7143a-c43f-4afd-8eaf-31be8906dd76.Date
+
+relationship fd3a5635-d7a7-49d9-b051-cd48e461b67b
+	fromColumn: 'dw fact_expansion'.added_date_key
+	toColumn: 'dw dim_calendar'.date_key
+
+	annotation PBI_IsFromSource = FS
+
+relationship d6410dae-2a91-4250-bbad-f0e093ef4965
+	fromColumn: 'dw fact_expansion'.health_center_key
+	toColumn: 'dw dim_health_center'.health_center_key
+
+	annotation PBI_IsFromSource = FS
+
+relationship d7a45857-635d-4306-aa77-1c7db7f5e3bc
+	fromColumn: 'dw fact_expansion'.region_key
+	toColumn: 'dw dim_region'.region_key
+
+	annotation PBI_IsFromSource = FS
+
+relationship 708b22a6-9172-446b-85c4-06bc4dffd75d
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: 'dw fact_expansion'.site_key
+	toColumn: 'dw dim_site'.site_key
+
+	annotation PBI_IsFromSource = FS
+
+relationship 66a84046-24b2-4d80-9929-445df21dad7c
+	fromColumn: 'dw fact_site_snapshot'.snapshot_date_key
+	toColumn: 'dw dim_calendar'.date_key
+
+	annotation PBI_IsFromSource = FS
+
+relationship c6ff277b-813a-4339-a072-2ec4ccad5c01
+	fromColumn: 'dw fact_site_snapshot'.health_center_key
+	toColumn: 'dw dim_health_center'.health_center_key
+
+	annotation PBI_IsFromSource = FS
+
+relationship fcad582e-0fde-4426-afd3-cbaa5954b615
+	fromColumn: 'dw fact_site_snapshot'.operator_type_key
+	toColumn: 'dw dim_operator_type'.operator_type_key
+
+	annotation PBI_IsFromSource = FS
+
+relationship 6dd629a8-3c5e-483b-84ab-b9fd0825153e
+	fromColumn: 'dw fact_site_snapshot'.region_key
+	toColumn: 'dw dim_region'.region_key
+
+	annotation PBI_IsFromSource = FS
+
+relationship 8457b734-2739-45d7-887d-98ff2e62be14
+	isActive: false
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: 'dw fact_site_snapshot'.site_key
+	toColumn: 'dw dim_site'.site_key
+
+	annotation PBI_IsFromSource = FS
+

@@ -1,0 +1,109 @@
+table 'dw dim_health_center'
+	lineageTag: 891810b0-1e3b-4a7c-864e-e041cb1b4829
+
+	column health_center_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 1b2ac670-8cc9-41dc-be26-82b78f08185d
+		summarizeBy: none
+		sourceColumn: health_center_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column health_center_number
+		dataType: string
+		lineageTag: 64e28378-3b78-4dca-9982-ab888f768694
+		summarizeBy: none
+		sourceColumn: health_center_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column bhcmis_org_id
+		dataType: string
+		lineageTag: b11ca7c2-1dd6-4d8e-a331-7a315e625ab1
+		summarizeBy: none
+		sourceColumn: bhcmis_org_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column health_center_name
+		dataType: string
+		lineageTag: d525b65c-01a9-400b-a2a4-1eeb0dbad020
+		summarizeBy: none
+		sourceColumn: health_center_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column health_center_type
+		dataType: string
+		lineageTag: 8905c78c-1fd6-4b82-acda-7e54a5b23be1
+		summarizeBy: none
+		sourceColumn: health_center_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column grantee_org_type_desc
+		dataType: string
+		lineageTag: aaf3768d-0a5a-447f-9353-55bc4e9d8e3a
+		summarizeBy: none
+		sourceColumn: grantee_org_type_desc
+
+		annotation SummarizationSetBy = Automatic
+
+	column org_street_address
+		dataType: string
+		lineageTag: 8cefbd59-fd12-4aef-b6e1-5e2254ef1843
+		summarizeBy: none
+		sourceColumn: org_street_address
+
+		annotation SummarizationSetBy = Automatic
+
+	column org_city
+		dataType: string
+		lineageTag: 32119d19-9df4-4456-8bb1-0b057f7c6d0d
+		summarizeBy: none
+		sourceColumn: org_city
+
+		annotation SummarizationSetBy = Automatic
+
+	column org_state
+		dataType: string
+		lineageTag: 17e1b4d1-6738-402e-9f79-2018ff25f697
+		summarizeBy: none
+		sourceColumn: org_state
+
+		annotation SummarizationSetBy = Automatic
+
+	column org_zip_code
+		dataType: string
+		lineageTag: f7ff0ed2-3863-4492-8b9d-de0f64a65f83
+		summarizeBy: none
+		sourceColumn: org_zip_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column created_at
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 531a4184-f0b5-474b-bc4f-7a89ec62edc7
+		summarizeBy: none
+		sourceColumn: created_at
+
+		variation Variation
+			isDefault
+			relationship: 80f376d7-dde2-42ed-924f-0bfbec0c0f8f
+			defaultHierarchy: LocalDateTable_c5224bd8-a7d2-4e02-8bf1-02cbe1fad9df.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'dw dim_health_center' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("127.0.0.1:5432", "healthcare_dw"),
+				    dw_dim_health_center = Source{[Schema="dw",Item="dim_health_center"]}[Data]
+				in
+				    dw_dim_health_center
+
+	annotation PBI_ResultType = Table
+

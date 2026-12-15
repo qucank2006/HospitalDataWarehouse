@@ -1,0 +1,1956 @@
+{
+  "metadata": {
+    "sheet_names": [
+      "SITE_FQHC_FQHC_LAL_DD_META_VX",
+      "Data Dictionary"
+    ],
+    "attribute_count": 55,
+    "attributes": [
+      {
+        "Attribute Name": "Health Center Type",
+        "Physical Column Name": "HCP_ORG_TYP",
+        "User Friendly Names": "Health Center Program Type; Health Center Type",
+        "Definition": "This attribute represents the data source for the site (Health Center Service Delivery (HCSD) site or HCSD Look-Alike site.",
+        "Data Restriction": "Public",
+        "Organization": "HRSA Data Warehouse",
+        "Update Frequency": "Dynamic",
+        "Data Type": "varchar(51)",
+        "Business Rule / Format": "The source for this Health Center Program attribute is either the HRSA, Bureau of Primary Health Care (BPHC) Health Center Management Information System (BHCMIS) grantee information or health center look-alike information.",
+        "HDW Transformation": "(1) HRSA Data Warehouse decodes the HRSA Health Center Service Delivery (HCSD) data source code ESR_SCP to Federally Qualified Health Center (FQHC) and HCSD Look-Alike data source code FQHC_LKL to Federally Qualified Health Center (FQHC) Look-Alike. (2) The HCSD is synonymous with FQHC and HCSD Look-Alike is synonymous to FQHC Look-Alike.",
+        "Valid Values": "Expected values are proper case alphabetic text strings. The valid values are: Federally Qualified Health Center (FQHC) and Federally Qualified Health Center (FQHC) Look-Alike. Cannot be NULL.",
+        "Definition Update Date": "2020/12/23"
+      },
+      {
+        "Attribute Name": "Health Center Number",
+        "Physical Column Name": "HCP_MERGED_GRANT_LAL_KEY",
+        "User Friendly Names": "Health Center Program Number; Health Center Number",
+        "Definition": "This attribute represents the 10 character number that HRSA uses in the HRSA Electronic Handbooks (EHB) to identify Health Center Program (HCP) grants or look-alikes.",
+        "Data Restriction": "Public",
+        "Organization": "HRSA, Bureau of Primary Health Care (BPHC)",
+        "Update Frequency": "As Required",
+        "Data Type": "varchar(8000)",
+        "Business Rule / Format": "(1) The source is the HRSA, Bureau of Primary Health Care (BPHC) Health Center Management Information System (BHCMIS) information. (2) The Federally Qualified Health Center (FQHC) sites will have alphanumeric codes with H80CS. (3) The FQHC Look-Alike sites will have alphanumeric codes with LALCS.",
+        "HDW Transformation": "(1) The Health Center Program grant number is for the Federally Qualified Health Center (FQHC) sites. (2) FQHC Look-Alike number is for FQHC Look-Alike sites.",
+        "Valid Values": "Expected values are alphanumeric text strings 10 characters in length starting with H80CS or LALCS. For example, H80CS11478; or LALCS00001. Cannot be NULL",
+        "Definition Update Date": "2023/07/20"
+      },
+      {
+        "Attribute Name": "BHCMIS Organization Identification Number",
+        "Physical Column Name": "BHCMISID",
+        "User Friendly Names": "BHCMIS Organization Identification Number; BHCMIS Org. ID; OrganizationUniqueID",
+        "Definition": "This attribute represents the organization source identification number from the HRSA, Bureau of Primary Health Care (BPHC) Health Center Management Information System (BHCMIS).",
+        "Data Restriction": "Public",
+        "Organization": "HRSA, Bureau of Primary Health Care (BPHC)",
+        "Update Frequency": "Daily",
+        "Data Type": "varchar(50)",
+        "Business Rule / Format": "None.",
+        "HDW Transformation": "None.",
+        "Valid Values": "Expected values are six, seven, or eight character alphanumeric text strings. For example, 028480; 028480; 039840; 069730; 088300; 108170; 0537670; 0818560; 01E01105; 09E01104; or 10E01053. Can be NULL.",
+        "Definition Update Date": "2020/02/28"
+      },
+      {
+        "Attribute Name": "BPHC Assigned Number",
+        "Physical Column Name": "BPHC_SITE_NUM",
+        "User Friendly Names": "BPHC Assigned Number; BPHC Assigned #; BPHC Site Number; Bureau of Primary Health Care Assigned Number; SiteUniqueID",
+        "Definition": "This attribute represents the site number assigned by the source system for HRSA, Bureau of Primary Health Care (BPHC) sites.",
+        "Data Restriction": "Public",
+        "Organization": "HRSA, Bureau of Primary Health Care (BPHC)",
+        "Update Frequency": "Daily",
+        "Data Type": "varchar(50)",
+        "Business Rule / Format": "None.",
+        "HDW Transformation": "None.",
+        "Valid Values": "Expected values are formatted nine character alphanumeric text strings starting with BPS, a dash, the three character health center grant activity code or LAL, and ending with exactly five numerals (numeric string with leading zeroes). For example, BPS-H80-000003; BPS-H80-000125; BPS-H80-012598; BPS-H80-013605; BPS-LAL-009699; BPS-LAL-012516; BPS-LAL-012546; or BPS-LAL-013608. Cannot be NULL",
+        "Definition Update Date": "2016/05/01"
+      },
+      {
+        "Attribute Name": "Site Name",
+        "Physical Column Name": "SITE_NM",
+        "User Friendly Names": "Site Name; Health Center Name; Satellite Name; Site; SiteName",
+        "Definition": "This attribute represents the name of a health care facility.",
+        "Data Restriction": "Public",
+        "Organization": "HRSA, Bureau of Primary Health Care (BPHC)",
+        "Update Frequency": "Daily",
+        "Data Type": "varchar(8000)",
+        "Business Rule / Format": "None.",
+        "HDW Transformation": "None.",
+        "Valid Values": "Expected values are text strings containing the name of the organization or center (as provided by the source system). For example, Family Health Center Of Southern Oklahoma. Cannot be NULL.",
+        "Definition Update Date": "2016/05/01"
+      },
+      {
+        "Attribute Name": "Site Address",
+        "Physical Column Name": "SITE_ADDRESS",
+        "User Friendly Names": "Site Address; Address; Facility Address; SiteAddressLine1",
+        "Definition": "This attribute represents the street address portion of the address of a health care facility contained in the source data system.",
+        "Data Restriction": "Public",
+        "Organization": "HRSA, Bureau of Primary Health Care (BPHC)",
+        "Update Frequency": "Daily",
+        "Data Type": "varchar(100)",
+        "Business Rule / Format": "None.",
+        "HDW Transformation": "Changed, as necessary, as part of the HRSA Data Warehouse address standardization process.",
+        "Valid Values": "Expected values are text strings with the building numbers, street names, and possibly suite numbers (with dashes, parenthesis, or other punctuation). For example, \"665 Opelika Rd Ste 100\". Can be NULL.",
+        "Definition Update Date": "2016/05/01"
+      },
+      {
+        "Attribute Name": "Site City",
+        "Physical Column Name": "SITE_CITY",
+        "User Friendly Names": "Site City; City; Facility City; SiteCity",
+        "Definition": "This attribute represents the city name portion of the address of a health care facility contained in the source system.",
+        "Data Restriction": "Public",
+        "Organization": "HRSA, Bureau of Primary Health Care (BPHC)",
+        "Update Frequency": "Daily",
+        "Data Type": "varchar(50)",
+        "Business Rule / Format": "None.",
+        "HDW Transformation": "Changed, as necessary, as part of the HRSA Data Warehouse address standardization process.",
+        "Valid Values": "Expected values are alphabetic text strings representing city names. For example, BLACK RIVER FALLS or HONOLULU. Can be NULL.",
+        "Definition Update Date": "2016/05/01"
+      },
+      {
+        "Attribute Name": "Site State Abbreviation",
+        "Physical Column Name": "SITE_STATE_ABBR",
+        "User Friendly Names": "Site State Abbreviation; Facility State Abbreviation; SiteState; State; State Abbreviation",
+        "Definition": "This attribute represents the U.S. Postal Service (USPS) two alphabetic character code for a U.S. state or U.S. territory of the address of a health care facility.",
+        "Data Restriction": "Public",
+        "Organization": "HRSA, Bureau of Primary Health Care (BPHC)",
+        "Update Frequency": "Daily",
+        "Data Type": "char(2)",
+        "Business Rule / Format": "None.",
+        "HDW Transformation": "Changed, as necessary, as part of the HRSA Data Warehouse address standardization process.",
+        "Valid Values": "Expected values are two character alphabetic text strings representing the state. The valid values are: XX, AK, AL, AR, AS, AZ, CA, CO, CT, DC, DE, FL, FM, GA, GU, HI, IA, ID, IL, IN, KS, KY, LA, MA, MD, ME, MH, MI, MN, MO, MP, MS, MT, NC, ND, NE, NH, NJ, NM, NV, NY, OH, OK, OR, PA, PR, PW, RI, SC, SD, TN, TX, UM, UT, VA, VI, VT, WA, WI, WV, WY. Can be NULL.",
+        "Definition Update Date": "2016/05/01"
+      },
+      {
+        "Attribute Name": "Site Postal Code",
+        "Physical Column Name": "SITE_ZIP_CD",
+        "User Friendly Names": "Site Postal Code; Facility ZIP Code; Postal Code; Site ZIP Code; SiteZIP; ZIP; ZIP Code",
+        "Definition": "This attribute represents the U.S. Postal Service Zone Improvement Plan (ZIP) Code portion of the address of a health care facility.",
+        "Data Restriction": "Public",
+        "Organization": "HRSA, Bureau of Primary Health Care (BPHC)",
+        "Update Frequency": "Daily",
+        "Data Type": "varchar(25)",
+        "Business Rule / Format": "None.",
+        "HDW Transformation": "Changed, as necessary, as part of the HRSA Data Warehouse address standardization process.",
+        "Valid Values": "Expected values are 5 or 10 character numeric text strings in the HRSA Data Warehouse postal code format (either #####-#### or #####). For example, 20852 or 96780-1357. Cannot be NULL.",
+        "Definition Update Date": "2020/12/23"
+      },
+      {
+        "Attribute Name": "Site Telephone Number",
+        "Physical Column Name": "SITE_PHONE_NUM",
+        "User Friendly Names": "Site Telephone Number; Phone Number; Site Telephone #; Telephone; Telephone Number",
+        "Definition": "This attribute represents the telephone number at a primary health center service delivery site.",
+        "Data Restriction": "Public",
+        "Organization": "HRSA, Bureau of Health Workforce (BHW)",
+        "Update Frequency": "Daily",
+        "Data Type": "varchar(25)",
+        "Business Rule / Format": "None.",
+        "HDW Transformation": "Changed, as necessary, as part of the HRSA Data Warehouse phone number standardization process. All non-numeric characters are deleted.",
+        "Valid Values": "Expected values are telephone numbers with a format of 999-999-9999, x9999 as the extension. All non-numeric characters are deleted. Can be NULL.",
+        "Definition Update Date": "2016/05/27"
+      },
+      {
+        "Attribute Name": "Site Web Address",
+        "Physical Column Name": "SITE_URL",
+        "User Friendly Names": "Site Web Address; Site URL; Site Website; Website",
+        "Definition": "This attribute represents the Uniform Resource Locator (URL) or internet address for the organization or entity associated with the specified record.",
+        "Data Restriction": "Public",
+        "Organization": "HRSA, Bureau of Primary Health Care (BPHC)",
+        "Update Frequency": "Daily",
+        "Data Type": "varchar(250)",
+        "Business Rule / Format": "None.",
+        "HDW Transformation": "None.",
+        "Valid Values": "Expected values are alphanumeric text strings which include special and punctuation characters for web sites. For example, http://en.wikipedia.org/wiki/Uniform_resource_locator. Can be NULL.",
+        "Definition Update Date": "2016/05/01"
+      },
+      {
+        "Attribute Name": "Operating Hours per Week",
+        "Physical Column Name": "TOT_OPER_HR_PER_WEEK",
+        "User Friendly Names": "Operating Hours per Week; Operating Hours/Wk.",
+        "Definition": "This attribute represents the number of hours per week a primary health center service delivery site is typically scheduled to be open for patient care. It does not indicate the daily schedule of when the site may be open.",
+        "Data Restriction": "Public",
+        "Organization": "HRSA, Bureau of Primary Health Care (BPHC)",
+        "Update Frequency": "Daily",
+        "Data Type": "numeric(5,2)",
+        "Business Rule / Format": "None.",
+        "HDW Transformation": "None.",
+        "Valid Values": "Expected values are numbers with two decimals. For example, 94.00 or 40.00. Can be NULL.",
+        "Definition Update Date": "2016/05/27"
+      },
+      {
+        "Attribute Name": "Health Center Location Setting Identification Number",
+        "Physical Column Name": "HCC_LOC_SETTING_ID",
+        "User Friendly Names": "Health Center Location Setting Identification Number",
+        "Definition": "This attribute represents the integer value that uniquely identifies a health center service delivery site location setting.",
+        "Data Restriction": "Public",
+        "Organization": "HRSA, Bureau of Primary Health Care (BPHC)",
+        "Update Frequency": "Daily",
+        "Data Type": "int",
+        "Business Rule / Format": "None.",
+        "HDW Transformation": "None.",
+        "Valid Values": "Expected values are integers. For example, 1; 21; or 348. Can be NULL.",
+        "Definition Update Date": "2016/05/27"
+      },
+      {
+        "Attribute Name": "Health Center Service Delivery Site Location Setting Description",
+        "Physical Column Name": "HCC_LOC_SETTING_DESC",
+        "User Friendly Names": "Health Center Service Delivery Site Location Setting Description; Health Care Service Delivery Site Location Setting Description; Health Center Location Setting; Health Center Location Setting Description; Location Setting; SiteLocationSetting",
+        "Definition": "This attribute represents the description of the location setting for a health center service delivery site and is used to classify the site according to the type of institution to which It may be affiliated.",
+        "Data Restriction": "Public",
+        "Organization": "HRSA, Bureau of Primary Health Care (BPHC)",
+        "Update Frequency": "Daily",
+        "Data Type": "varchar(100)",
+        "Business Rule / Format": "None.",
+        "HDW Transformation": "None.",
+        "Valid Values": "Expected values are specific descriptive alphabetic text strings. The valid values are: Unknown; All Other Clinic Types; Correctional Facility; Domestic Violence; Hospital; Nursing Home; School; and Tribal. Cannot be NULL.",
+        "Definition Update Date": "2016/05/27"
+      },
+      {
+        "Attribute Name": "Health Center Status Identification Number",
+        "Physical Column Name": "HCC_STATUS_ID",
+        "User Friendly Names": "Health Center Status Identification Number",
+        "Definition": "This attribute represents the HRSA Data Warehouse system generated number that uniquely identifies a health care center site status.",
+        "Data Restriction": "Public",
+        "Organization": "HRSA Data Warehouse",
+        "Update Frequency": "Daily",
+        "Data Type": "int",
+        "Business Rule / Format": "None.",
+        "HDW Transformation": "None.",
+        "Valid Values": "Expected values are integers. For example, 1; 21; or 348. Can be NULL.",
+        "Definition Update Date": "2015/05/15"
+      },
+      {
+        "Attribute Name": "Site Status Description",
+        "Physical Column Name": "HCC_STATUS_DESC",
+        "User Friendly Names": "Site Status Description",
+        "Definition": "This attribute represents the site status, which is used to denote whether a given health center service delivery site is affiliated with an organization that has a current health center grant, and that the site itself is currently open for business.",
+        "Data Restriction": "Public",
+        "Organization": "HRSA, Bureau of Primary Health Care (BPHC)",
+        "Update Frequency": "Daily",
+        "Data Type": "varchar(100)",
+        "Business Rule / Format": "None.",
+        "HDW Transformation": "None.",
+        "Valid Values": "Expected values are specific descriptive alphabetic text strings. The valid values are: Unknown; Active; Pending Verification; and Terminated. Cannot be NULL.",
+        "Definition Update Date": "2016/05/27"
+      },
+      {
+        "Attribute Name": "FQHC Site Medicare Billing Number",
+        "Physical Column Name": "FQHC_SITE_MEDICARE_BILLING_NUM",
+        "User Friendly Names": "Federally Qualified Health Center Site Medicare Billing Number; FQHC Site Medicare Billing Number",
+        "Definition": "This attribute represents the Medicare Billing Number for the site used by a provider or supplier to bill the Medicare program.",
+        "Data Restriction": "Public",
+        "Organization": "HRSA, Bureau of Primary Health Care (BPHC)",
+        "Update Frequency": "Daily",
+        "Data Type": "varchar(50)",
+        "Business Rule / Format": "(1) The Federally Qualified Health Center (FQHC) Site Medicare Billing Number is a grantee entered five or six digit number. (2) The FQHC Site Medicare Billing Number is required if the site has a Medicare Billing Number. (3) This is not the National Provider Identifier (NPI).",
+        "HDW Transformation": "None.",
+        "Valid Values": "Expected values are 10-digit numeric strings. For example, 1003033234; 1902453731; or 1992987879. Can be NULL.",
+        "Definition Update Date": "2021/02/26"
+      },
+      {
+        "Attribute Name": "FQHC Site NPI Number",
+        "Physical Column Name": "FQHC_SITE_NPI_NUM",
+        "User Friendly Names": "Federally Qualified Health Center Site National Provider Identifier Number; FQHC Site NPI Number",
+        "Definition": "This attribute represents the standard unique health identifier for health care providers (including Medicare suppliers) and is assigned by the National Plan and Provider Enumeration System (NPPES).",
+        "Data Restriction": "Public",
+        "Organization": "HRSA, Bureau of Primary Health Care (BPHC)",
+        "Update Frequency": "Daily",
+        "Data Type": "varchar(50)",
+        "Business Rule / Format": "The Centers for Medicare & Medicaid Services (CMS) has developed the National Plan and Provider Enumeration System (NPPES) to assign organizations unique identifiers, National Provider Identifier (NPI).",
+        "HDW Transformation": "None.",
+        "Valid Values": "Expected values are five or six digit numeric strings. For example, 10198; 151901; 381805; 511004; or 91844. Can be NULL.",
+        "Definition Update Date": "2021/02/26"
+      },
+      {
+        "Attribute Name": "Health Center Location Identification Number",
+        "Physical Column Name": "HCC_LOC_ID",
+        "User Friendly Names": "Health Center Location Identification Number",
+        "Definition": "This attribute represents the integer value that uniquely identifies a Health Center Service Delivery site location type.",
+        "Data Restriction": "Public",
+        "Organization": "HRSA, Bureau of Primary Health Care (BPHC)",
+        "Update Frequency": "Daily",
+        "Data Type": "int",
+        "Business Rule / Format": "After 04/16/2016 the filtering criteria was changed to exclude sites in the following two location types: Migrant Voucher Screening or Intermittent. These types are excluded regardless of whether they are in the scope verification data source or active status.",
+        "HDW Transformation": "None.",
+        "Valid Values": "Expected values are integers. For example, 1; 21; or 348. Can be NULL.",
+        "Definition Update Date": "2016/05/27"
+      },
+      {
+        "Attribute Name": "Health Center Location Type Description",
+        "Physical Column Name": "HCC_LOC_DESC",
+        "User Friendly Names": "Health Center Location Type Description; Health Center Location Type; Location Type; SiteLocationType",
+        "Definition": "This attribute represents the description of the scope of operations for a health center service delivery site location.",
+        "Data Restriction": "Public",
+        "Organization": "HRSA, Bureau of Primary Health Care (BPHC)",
+        "Update Frequency": "Daily",
+        "Data Type": "varchar(50)",
+        "Business Rule / Format": "After 04/16/2016 the filtering criteria was changed to exclude sites in the following two location types: Migrant Voucher Screening or Intermittent. These types are excluded regardless of whether they are in the scope verification data source or active status.",
+        "HDW Transformation": "None.",
+        "Valid Values": "Expected values are specific descriptive alphabetic text strings. The valid values are: Unknown; Mobile Van; Permanent; and Seasonal. Cannot be NULL.",
+        "Definition Update Date": "2016/05/27"
+      },
+      {
+        "Attribute Name": "Health Center Type Identification Number",
+        "Physical Column Name": "HCC_TYP_ID",
+        "User Friendly Names": "Health Center Type Identification Number",
+        "Definition": "This attribute represents the HRSA Data Warehouse system generated number that uniquely identifies a health care center site type.",
+        "Data Restriction": "Public",
+        "Organization": "HRSA Data Warehouse",
+        "Update Frequency": "Daily",
+        "Data Type": "int",
+        "Business Rule / Format": "None.",
+        "HDW Transformation": "None.",
+        "Valid Values": "Expected values are integers. For example, 1; 21; or 348. Can be NULL.",
+        "Definition Update Date": "2015/05/15"
+      },
+      {
+        "Attribute Name": "Health Center Type Description",
+        "Physical Column Name": "HCC_TYP_DESC",
+        "User Friendly Names": "Health Center Type Description; Health Center Type; Site Type; SiteType",
+        "Definition": "This attribute represents the health center service delivery site type. The health center service delivery site type indicates whether a given health center service delivery site offers direct patient care, functions in an administrative capacity, or both.",
+        "Data Restriction": "Public",
+        "Organization": "HRSA, Bureau of Primary Health Care (BPHC)",
+        "Update Frequency": "Daily",
+        "Data Type": "varchar(50)",
+        "Business Rule / Format": "None.",
+        "HDW Transformation": "None.",
+        "Valid Values": "Expected values are specific descriptive alphabetic text strings. The valid values are: Administrative; Administrative/Service Delivery Site; and Service Delivery Site. Cannot be NULL.",
+        "Definition Update Date": "2016/05/27"
+      },
+      {
+        "Attribute Name": "Health Center Operator Identification Number",
+        "Physical Column Name": "HCC_OPER_ID",
+        "User Friendly Names": "Health Center Operator Identification Number",
+        "Definition": "This attribute represents the integer value that uniquely identifies a health center service delivery site operator type.",
+        "Data Restriction": "Public",
+        "Organization": "HRSA, Bureau of Primary Health Care (BPHC)",
+        "Update Frequency": "Daily",
+        "Data Type": "int",
+        "Business Rule / Format": "None.",
+        "HDW Transformation": "None.",
+        "Valid Values": "Expected values are integers. For example, 1; 21; or 348. Can be NULL.",
+        "Definition Update Date": "2016/05/27"
+      },
+      {
+        "Attribute Name": "Health Center Operator Description",
+        "Physical Column Name": "HCC_OPER_DESC",
+        "User Friendly Names": "Health Center Operator Description; Health Center Operator; Organization Description",
+        "Definition": "This attribute represents the type of organization that operates the health care delivery site.",
+        "Data Restriction": "Public",
+        "Organization": "HRSA, Bureau of Primary Health Care (BPHC)",
+        "Update Frequency": "Daily",
+        "Data Type": "varchar(50)",
+        "Business Rule / Format": "None.",
+        "HDW Transformation": "None.",
+        "Valid Values": "Expected values are specific descriptive alphabetic text strings. The valid values are: Unknown; Contractor; Grantee; and Sub-recipient. Cannot be NULL.",
+        "Definition Update Date": "2015/05/15"
+      },
+      {
+        "Attribute Name": "Health Center Operating Schedule Identification Number",
+        "Physical Column Name": "HCC_OPER_SCHD_ID",
+        "User Friendly Names": "Health Center Operating Schedule Identification Number; Health Center Operating Calendar Schedule Identification Number",
+        "Definition": "This attribute represents the integer that uniquely identifies a site operating schedule.",
+        "Data Restriction": "Public",
+        "Organization": "HRSA, Bureau of Primary Health Care (BPHC)",
+        "Update Frequency": "Daily",
+        "Data Type": "int",
+        "Business Rule / Format": "None.",
+        "HDW Transformation": "None.",
+        "Valid Values": "Expected values are integers. For example, 1; 21; or 348. Can be NULL.",
+        "Definition Update Date": "2015/05/15"
+      },
+      {
+        "Attribute Name": "Health Center Operational Schedule Description",
+        "Physical Column Name": "HCC_OPER_SCHD_DESC",
+        "User Friendly Names": "Health Center Operational Schedule Description; Operating Schedule",
+        "Definition": "This attribute represents the overall type of operating schedule (e.g., full-time or part-time) for a health center service delivery site. It does not list the specific daily hours of operation for the site.",
+        "Data Restriction": "Public",
+        "Organization": "HRSA, Bureau of Primary Health Care (BPHC)",
+        "Update Frequency": "Daily",
+        "Data Type": "varchar(50)",
+        "Business Rule / Format": "None.",
+        "HDW Transformation": "None.",
+        "Valid Values": "Expected values are specific descriptive alphabetic text strings. The valid values are: Unknown; Full-Time; and Part-Time. Cannot be NULL.",
+        "Definition Update Date": "2016/05/27"
+      },
+      {
+        "Attribute Name": "Health Center Operating Calendar Surrogate Key",
+        "Physical Column Name": "HCC_CLND_SCHD_ID",
+        "User Friendly Names": "Health Center Operating Calendar Surrogate Key; Health Center Operating Calendar Schedule Identification Number",
+        "Definition": "This attribute represents the HRSA Data Warehouse integer value that uniquely identifies a primary care service delivery site operating calendar.",
+        "Data Restriction": "Public",
+        "Organization": "HRSA, Bureau of Primary Health Care (BPHC)",
+        "Update Frequency": "Daily",
+        "Data Type": "int",
+        "Business Rule / Format": "One-up incremental counter for new entities.",
+        "HDW Transformation": "None.",
+        "Valid Values": "Expected values are integers. For example, 1; 21; or 348. Can be NULL.",
+        "Definition Update Date": "2016/11/18"
+      },
+      {
+        "Attribute Name": "Health Center Operating Calendar",
+        "Physical Column Name": "HCC_CLND_SCHD_DIM_DESC",
+        "User Friendly Names": "Health Center Operating Calendar; ealth Center Operating Calendar; Operation Calendar Schedule",
+        "Definition": "This attribute represents the operating calendar that indicates the type of schedule a health clinic operates. It does not list the specific operating hours for the clinic.",
+        "Data Restriction": "Public",
+        "Organization": "HRSA, Bureau of Primary Health Care (BPHC)",
+        "Update Frequency": "Daily",
+        "Data Type": "varchar(50)",
+        "Business Rule / Format": "None.",
+        "HDW Transformation": "None.",
+        "Valid Values": "Expected values are specific descriptive alphabetic text strings. The valid values are: Unknown; Seasonal; and Year-Round. Cannot be NULL.",
+        "Definition Update Date": "2015/05/15"
+      },
+      {
+        "Attribute Name": "Site Added to Scope this Date",
+        "Physical Column Name": "SITE_ADD_TO_SCP_DT",
+        "User Friendly Names": "Site Added to Scope this Date; Site Add to Scope Date",
+        "Definition": "This attribute represents the date on which a health center service delivery site was recognized by the Bureau of Primary Health Care (BPHC) of the Health Resources and Services Administration (HRSA) to be within the scope of the applicable grant program.",
+        "Data Restriction": "Restricted",
+        "Organization": "HRSA, Bureau of Primary Health Care (BPHC)",
+        "Update Frequency": "Daily",
+        "Data Type": "varchar(30)",
+        "Business Rule / Format": "None.",
+        "HDW Transformation": "Strip the time component from source date value (essentially midnight or the zero hour).",
+        "Valid Values": "Expected values are date time where the time is the midnight or the zero hour. For example, \"2013-10-15 00:00:00.000\". Cannot be NULL.",
+        "Definition Update Date": "2016/05/27"
+      },
+      {
+        "Attribute Name": "Health Center Name",
+        "Physical Column Name": "HCP_ORG_NM",
+        "User Friendly Names": "Health Center Program Name; Health Center Name",
+        "Definition": "This attribute represents the organization name associated with the Health Center Service Delivery (HCSD) site or HCSD Look-Alike.",
+        "Data Restriction": "Public",
+        "Organization": "HRSA Data Warehouse",
+        "Update Frequency": "Dynamic",
+        "Data Type": "varchar(100)",
+        "Business Rule / Format": "The source for this Health Center Program attribute is either the HRSA, Bureau of Primary Health Care (BPHC) Health Center Management Information System (BHCMIS) grantee information or health center look-alike information.",
+        "HDW Transformation": "(1) The Health Center Program Grantee Name is for the Federally Qualified Health Center (FQHC) sites. (2) FQHC Look-Alike Organization Name is used for the FQHC Look-Alike sites.",
+        "Valid Values": "Expected values are text strings containing the name of the organization or site (as provided by the source system). For example, Berks Community Health Center; Family Health Center Of Southern Oklahoma; or RIDGECREST REGIONAL HOSPITAL RURAL HEALTH CLINIC. Cannot be NULL.",
+        "Definition Update Date": "2020/12/23"
+      },
+      {
+        "Attribute Name": "Health Center Organization Street Address",
+        "Physical Column Name": "HCP_ORG_ADDR",
+        "User Friendly Names": "Health Center Program Organization Street Address; Health Center Organization Street Address",
+        "Definition": "This attribute represents the street address portion of the address for either a Health Center Service Delivery (HCSD) organization or HCSD Look-Alike organization.",
+        "Data Restriction": "Public",
+        "Organization": "HRSA Data Warehouse",
+        "Update Frequency": "Dynamic",
+        "Data Type": "varchar(100)",
+        "Business Rule / Format": "The source for this Health Center Program attribute is either the HRSA, Bureau of Primary Health Care (BPHC) Health Center Management Information System (BHCMIS) grantee information or health center look-alike information.",
+        "HDW Transformation": "(1) The Health Center Program Grantee Address or Mailing Address is for the Federally Qualified Health Center (FQHC) sites. (2) FQHC Look-Alike Street Address is used for the FQHC Look-Alike sites.",
+        "Valid Values": "Expected values are text strings with the building numbers, street names, and possibly suite numbers (with dashes, parenthesis, or other punctuation). For example, 665 Opelika Rd Ste 100. Can be NULL.",
+        "Definition Update Date": "2020/12/23"
+      },
+      {
+        "Attribute Name": "Health Center Organization City",
+        "Physical Column Name": "HCP_ORG_CITY",
+        "User Friendly Names": "Health Center Program Organization City; Health Center Organization City",
+        "Definition": "This attribute represents the city portion of the address for either a Health Center Service Delivery (HCSD) organization or HCSD Look-Alike organization.",
+        "Data Restriction": "Public",
+        "Organization": "HRSA Data Warehouse",
+        "Update Frequency": "Dynamic",
+        "Data Type": "varchar(50)",
+        "Business Rule / Format": "The source for this Health Center Program attribute is either the HRSA, Bureau of Primary Health Care (BPHC) Health Center Management Information System (BHCMIS) grantee information or health center look-alike information.",
+        "HDW Transformation": "(1) The Health Center Program Grantee City or Mailing City is for the Federally Qualified Health Center (FQHC) sites. (2) FQHC Look-Alike Organization City is used for the FQHC Look-Alike sites.",
+        "Valid Values": "Expected values are alphabetic text strings. For example, Abernathy; Honolulu; WEST MONROE; or Zeeland. Can be NULL.",
+        "Definition Update Date": "2020/12/23"
+      },
+      {
+        "Attribute Name": "Health Center Organization State",
+        "Physical Column Name": "HCP_ORG_ST_ABBR",
+        "User Friendly Names": "Health Center Program Organization State Postal Code; Health Center Organization State",
+        "Definition": "This attribute represents the U.S. Postal Service (USPS) state code portion of the address for either a Health Center Service Delivery (HCSD) organization or HCSD Look-Alike organization.",
+        "Data Restriction": "Public",
+        "Organization": "HRSA Data Warehouse",
+        "Update Frequency": "Dynamic",
+        "Data Type": "char(2)",
+        "Business Rule / Format": "The source for this Health Center Program attribute is either the HRSA, Bureau of Primary Health Care (BPHC) Health Center Management Information System (BHCMIS) grantee information or health center look-alike information.",
+        "HDW Transformation": "(1) The Health Center Program Grantee State Abbreviation or Mailing State Abbreviation is for the Federally Qualified Health Center (FQHC) sites. (2) FQHC Look-Alike Organization State Abbreviation is used for the FQHC Look-Alike sites.",
+        "Valid Values": "Expected values are two character alphabetic text strings representing the state. The valid values are: XX, AK, AL, AR, AS, AZ, CA, CO, CT, DC, DE, FL, FM, GA, GU, HI, IA, ID, IL, IN, KS, KY, LA, MA, MD, ME, MH, MI, MN, MO, MP, MS, MT, NC, ND, NE, NH, NJ, NM, NV, NY, OH, OK, OR, PA, PR, PW, RI, SC, SD, TN, TX, UM, UT, VA, VI, VT, WA, WI, WV, WY. Can be NULL.",
+        "Definition Update Date": "2020/12/23"
+      },
+      {
+        "Attribute Name": "Health Center Organization ZIP Code",
+        "Physical Column Name": "HCP_ORG_ZIP_CD",
+        "User Friendly Names": "Health Center Program Organization Postal Code; Health Center Organization ZIP Code",
+        "Definition": "This attribute represents the U.S. Postal Service (USPS) Zone Improvement Plan (ZIP) code portion of the address for either a Health Center Service Delivery (HCSD) organization or HCSD Look-Alike organization.",
+        "Data Restriction": "Public",
+        "Organization": "HRSA Data Warehouse",
+        "Update Frequency": "Dynamic",
+        "Data Type": "varchar(25)",
+        "Business Rule / Format": "The source for this Health Center Program attribute is either the HRSA, Bureau of Primary Health Care (BPHC) Health Center Management Information System (BHCMIS) grantee information or health center look-alike information.",
+        "HDW Transformation": "(1) The postal code used by the HRSA Data Warehouse is the U.S. Postal Service (USPS) Zone Improvement Plan (ZIP) Code. (2) The Health Center Program Grantee ZIP Code or Mailing ZIP Code is for the Federally Qualified Health Center (FQHC) sites. (3) FQHC Look-Alike Organization ZIP Code is used for the FQHC Look-Alike sites.",
+        "Valid Values": "Expected values are 5 or 10 character numeric text strings in the HRSA Data Warehouse postal code format (either #####-#### or #####). For example, 20852 or 96780-1357. Cannot be NULL.",
+        "Definition Update Date": "2020/12/23"
+      },
+      {
+        "Attribute Name": "Grantee Organization Type Description",
+        "Physical Column Name": "GRANTEE_ORG_DESC",
+        "User Friendly Names": "Grantee Organization Type Description; Organization Type",
+        "Definition": "This attribute represents the description of the grantee organization in terms of its ownership model (publicly-owned or privately-owned) and its status as a for-profit or not-for-profit entity.",
+        "Data Restriction": "Public",
+        "Organization": "HRSA, Bureau of Primary Health Care (BPHC)",
+        "Update Frequency": "Daily",
+        "Data Type": "varchar(100)",
+        "Business Rule / Format": "None.",
+        "HDW Transformation": "None.",
+        "Valid Values": "Expected values are specific descriptive alphabetic text strings. The valid values are: Corporate Entity, Federal Tax Exempt; Corporate Entity, Not Federal Tax Exempt; Foreign Government; Other; Special District; U.S. Government Entity; or the empty string. Can be NULL.",
+        "Definition Update Date": "2015/05/15"
+      },
+      {
+        "Attribute Name": "Geocoding Artifact Address Primary X Coordinate",
+        "Physical Column Name": "X",
+        "User Friendly Names": "Geocoding Artifact Address Primary X Coordinate; Address Primary X Coordinate; Longitude; Organ Transplantation Center Longitude; SiteLon; X Coordinate",
+        "Definition": "This attribute represents the primary longitude in decimal degrees (x coordinate) of an entity based on its address.",
+        "Data Restriction": "Public",
+        "Organization": "Esri",
+        "Update Frequency": "As Required",
+        "Data Type": "numeric(38,8)",
+        "Business Rule / Format": "For further information about Esri ArcGIS Resources and the ArcGIS REST API refer to the http://resources.arcgis.com/en/help/arcgis-rest-api/index.html#//02r300000017000000 website.",
+        "HDW Transformation": "This attribute is a common element which may be used in multiple data marts. At the time of a data mart refresh, this attribute is entered as a snapshot of the current state of the data and is not refreshed until the data mart is refreshed. Each data mart refresh is a snapshot in time.",
+        "Valid Values": "Expected values are negative numbers with eight decimals of precision. For example, -178.30602700 or -66.94988200. Can be NULL.",
+        "Definition Update Date": "2018/03/16"
+      },
+      {
+        "Attribute Name": "Geocoding Artifact Address Primary Y Coordinate",
+        "Physical Column Name": "Y",
+        "User Friendly Names": "Geocoding Artifact Address Primary Y Coordinate; Address Primary Y Coordinate; Latitude; Organ Transplantation Center Latitude; SiteLat; Y Coordinate",
+        "Definition": "This attribute represents the primary latitude in decimal degrees (y coordinate) of an entity based on its address.",
+        "Data Restriction": "Public",
+        "Organization": "Esri",
+        "Update Frequency": "As Required",
+        "Data Type": "numeric(38,8)",
+        "Business Rule / Format": "For further information about Esri ArcGIS Resources and the ArcGIS REST API refer to the http://resources.arcgis.com/en/help/arcgis-rest-api/index.html#//02r300000017000000 website.",
+        "HDW Transformation": "This attribute is a common element which may be used in multiple data marts. At the time of a data mart refresh, this attribute is entered as a snapshot of the current state of the data and is not refreshed until the data mart is refreshed. Each data mart refresh is a snapshot in time.",
+        "Valid Values": "Expected values are positive numbers with eight decimals of precision. For example, 18.91747300 or 71.32993600. Can be NULL.",
+        "Definition Update Date": "2018/03/16"
+      },
+      {
+        "Attribute Name": "U.S. - Mexico Border 100 Kilometer Indicator",
+        "Physical Column Name": "US_MEXICO_BORDER_100KM_IND",
+        "User Friendly Names": "U.S. - Mexico Border 100 Kilometer Indicator; La Paz Agreement; Primary Care Service Area U.S. - Mexico Border Indicator; U.S. - Mexico Border 100 Kilometer Status Indicator",
+        "Definition": "This attribute represents the indication of whether any portion of the geographic entity cited is within 100 kilometers of the U.S. - Mexico border. The HRSA Data Warehouse generates this value by performing a geoprocessing analysis against the 100 kilometer U.S. - Mexico border region as defined by the HRSA Office of Rural Health Policy, Border Health Program.",
+        "Data Restriction": "Public",
+        "Organization": "HRSA Data Warehouse",
+        "Update Frequency": "As Required",
+        "Data Type": "char(1)",
+        "Business Rule / Format": "None.",
+        "HDW Transformation": "This value is determined by geospatial analysis, if the entity location (U.S. entity) is determined to be within 100 Kilometers of the U.S. - Mexico border then Y (Yes), otherwise N (No). If the entity location cannot be determined then N (No).",
+        "Valid Values": "Expected values are single character text strings. The valid values are: Y and N. Can be NULL.",
+        "Definition Update Date": "2020/08/15"
+      },
+      {
+        "Attribute Name": "U.S. - Mexico Border County Indicator",
+        "Physical Column Name": "US_MEXICO_BORDER_COUNTY_IND",
+        "User Friendly Names": "U.S. - Mexico Border County Indicator; Primary Care Service Area U.S. - Mexico Border County Indicator",
+        "Definition": "This attribute represents the indication of whether a county or a part of a county is listed in U.S. counties that the U.S. - Mexico Border Health Commission has defined as comprising the Border Health Initiative zone. For counties in the contiguous U.S., this data element may differ from the value of the U.S. - Mexico Border 100 Kilometer Indicator due to the fact that three counties in Arizona fall partially within the defined 100-kilometer boundary area, but are not listed in the list of counties that the U.S. - Mexico Border Health Commission identified as comprising the zone of interest.",
+        "Data Restriction": "Public",
+        "Organization": "HHS, Office of Global Affairs (OGA), U.S.-Mexico Border Health Commission",
+        "Update Frequency": "As Required",
+        "Data Type": "char(1)",
+        "Business Rule / Format": "None.",
+        "HDW Transformation": "(1) For the HRSA Data Warehouse County Dimension table the value is Y (Yes) for those counties in the list of counties identified by the U.S. - Mexico Border Health Commission, otherwise the value is N (No). (2) For data sets this value is determined by geospatial analysis, if the entity location (U.S. entity) is determined to be within a U.S. - Mexico Border Health Commission identified county then Y (Yes), otherwise N (No). If the entity location cannot be determined then N (No).",
+        "Valid Values": "Expected values are single character text strings. The valid values are: Y and N. Can be NULL.",
+        "Definition Update Date": "2020/08/15"
+      },
+      {
+        "Attribute Name": "State and County Federal Information Processing Standard Code",
+        "Physical Column Name": "STATE_COUNTY_FIPS_CD",
+        "User Friendly Names": "State and County Federal Information Processing Standard Code; State and County FIPS Code; State County FIPS Code",
+        "Definition": "This attribute represents the concatenation (combination) of the Federal Information Processing Standard (FIPS) state and county codes.",
+        "Data Restriction": "Public",
+        "Organization": "HRSA Data Warehouse",
+        "Update Frequency": "As Required",
+        "Data Type": "char(5)",
+        "Business Rule / Format": "None.",
+        "HDW Transformation": "(1) Concatenation of the state Federal Information Processing Standard (FIPS) code and the county FIPS code. (2) For HRSA, Federal Office of Rural Health Policy (FORHP) Rural Areas there are no transformations to the input data. (3) This attribute is a common element which may be used in multiple data marts. At the time of a data mart refresh, this attribute is entered as a snapshot of the current state of the data and is not refreshed until the data mart is refreshed. Each data mart refresh is a snapshot in time.",
+        "Valid Values": "Expected values are numeric text strings strictly five digits in length. For example, 01001. Cannot be NULL.",
+        "Definition Update Date": "2020/09/24"
+      },
+      {
+        "Attribute Name": "Complete County Name",
+        "Physical Column Name": "LIST_BOX_COUNTY_NM",
+        "User Friendly Names": "Complete County Name; County; County Name; County, County Name; List Box County Name",
+        "Definition": "This attribute represents the proper county name associated with a specified data element.",
+        "Data Restriction": "Public",
+        "Organization": "HRSA Data Warehouse",
+        "Update Frequency": "As Required",
+        "Data Type": "varchar(100)",
+        "Business Rule / Format": "None.",
+        "HDW Transformation": "(1) This attribute is formulated by concatenating the County Dimension table element County Name with County Dimension table element County Description and processed to remove sequential duplicated words. (2) For geographic Shortage Areas (i.e., Health Professional Shortage Areas (HPSA), Medically Underserved Areas (MUA), and Medically Underserved Populations (MUP)) which are defined on deleted (non-current or historical) U.S. Census geographical areas this value represents the best matching current county geographical area.",
+        "Valid Values": "Expected values are alphabetic text strings for the proper county name. For example, Not Determined; Arthur; Hawaii County; Prince William County; Tinian Municipality; Western District; Winchester City; Winn Parish; Wotje; Yakutat Borough; Yap State; Yauco Municipio; or Yukon-Koyukuk Census Area. Can be NULL.",
+        "Definition Update Date": "2021/01/07"
+      },
+      {
+        "Attribute Name": "County Equivalent Name",
+        "Physical Column Name": "COUNTY_NM",
+        "User Friendly Names": "County Equivalent Name; Component County Name; County; County (Component); County Equivalent; County Name; County or County Equivalent; County or County Equivalent Name; County, County Equivalent; Grantee County Name",
+        "Definition": "This attribute represents the name of the county or county equivalent in which the associated address is located, displayed as a text string.",
+        "Data Restriction": "Public",
+        "Organization": "HRSA Data Warehouse",
+        "Update Frequency": "As Required",
+        "Data Type": "varchar(50)",
+        "Business Rule / Format": "None.",
+        "HDW Transformation": "(1) For the HRSA Data Warehouse locator tools this attribute is computed on demand and is associated with the spatial feature (to include being assigned no value). (2) For geographic Shortage Areas (i.e., Health Professional Shortage Areas (HPSA), Medically Underserved Areas (MUA), and Medically Underserved Populations (MUP)) which are defined on deleted (non-current or historical) U.S. Census geographical areas this value represents the best matching current county geographical area.",
+        "Valid Values": "Expected values are alphabetic text strings for county names. For example, Not Determined; Arthur; Prince William; Tinian; Western; Winchester City; Winn; Wotje; Yakutat; Yap; Yauco; or Yukon-Koyukuk. Can be NULL.",
+        "Definition Update Date": "2021/01/07"
+      },
+      {
+        "Attribute Name": "County Description",
+        "Physical Column Name": "COUNTY_DESC",
+        "User Friendly Names": "County Description",
+        "Definition": "This attribute represents the type of county or county equivalent (as listed in Federal Information Processing Standard (FIPS) Pub 6-4 documentation) for a county identified by a state and county FIPS code.",
+        "Data Restriction": "Public",
+        "Organization": "National Institute of Standards and Technology (NIST)",
+        "Update Frequency": "As Required",
+        "Data Type": "varchar(50)",
+        "Business Rule / Format": "None.",
+        "HDW Transformation": "This attribute is a common element which may be used in multiple data marts. At the time of a data mart refresh, this attribute is entered as a snapshot of the current state of the data and is not refreshed until the data mart is refreshed. Each data mart refresh is a snapshot in time.",
+        "Valid Values": "Expected values are character text strings. The valid values are: Borough; Census Area; City; County; District; Island; Municipality; Municipio; Not Determined; Parish; and State. Can be NULL.",
+        "Definition Update Date": "2020/08/15"
+      },
+      {
+        "Attribute Name": "HHS Region Code",
+        "Physical Column Name": "CMN_REGION_CD",
+        "User Friendly Names": "Common Region Code; Common HHS Region Code; HHS Region Code",
+        "Definition": "This attribute represents the U.S. Department of Health and Human Services (HHS) region code.",
+        "Data Restriction": "Public",
+        "Organization": "HRSA Data Warehouse",
+        "Update Frequency": "As Required",
+        "Data Type": "char(2)",
+        "Business Rule / Format": "None.",
+        "HDW Transformation": "This attribute is a common element which may be used in multiple data marts. At the time of a data mart refresh, this attribute is entered as a snapshot of the current state of the data and is not refreshed until the data mart is refreshed. Each data mart refresh is a snapshot in time.",
+        "Valid Values": "Expected values are two character numeric text strings representing the region. The valid values are: 01; 02; 03; 04; 05; 06; 07; 08; 09; and 10. Can be NULL.",
+        "Definition Update Date": "2020/08/15"
+      },
+      {
+        "Attribute Name": "HHS Region Name",
+        "Physical Column Name": "CMN_REGION_NM",
+        "User Friendly Names": "Common Region Name; Common HHS Region Name; HHS Region; HHS Region Name; Region Name",
+        "Definition": "This attribute represents the formal name for the U.S. Department of Health and Human Services (HHS) region associated with the entity location or address.",
+        "Data Restriction": "Public",
+        "Organization": "HRSA Data Warehouse",
+        "Update Frequency": "As Required",
+        "Data Type": "varchar(50)",
+        "Business Rule / Format": "None.",
+        "HDW Transformation": "This attribute is a common element which may be used in multiple data marts. At the time of a data mart refresh, this attribute is entered as a snapshot of the current state of the data and is not refreshed until the data mart is refreshed. Each data mart refresh is a snapshot in time.",
+        "Valid Values": "Expected values are alphanumeric, proper case, text strings formatted as “Region ##” where the ## is a valid integer (1 through 10). The valid values are: Region 1; Region 2; Region 3; Region 4; Region 5; Region 6; Region 7; Region 8; Region 9; and Region 10. Can be NULL.",
+        "Definition Update Date": "2020/08/15"
+      },
+      {
+        "Attribute Name": "State FIPS Code",
+        "Physical Column Name": "CMN_STATE_FIPS_CD",
+        "User Friendly Names": "Common State FIPS Code; State CD; State FIPS Code",
+        "Definition": "This attribute represents the State Federal Information Processing Standard (FIPS) code identifying the two numeric character string assigned by the National Institute of Standards and Technology (NIST) to states, the District of Columbia, and U.S. territories.",
+        "Data Restriction": "Public",
+        "Organization": "National Institute of Standards and Technology (NIST)",
+        "Update Frequency": "As Required",
+        "Data Type": "char(2)",
+        "Business Rule / Format": "None.",
+        "HDW Transformation": "This attribute is a common element which may be used in multiple data marts. At the time of a data mart refresh, this attribute is entered as a snapshot of the current state of the data and is not refreshed until the data mart is refreshed. Each data mart refresh is a snapshot in time.",
+        "Valid Values": "Expected values are two character numeric text strings representing the state or territory. The valid values are: XX; 01; 02; 04; 05; 06; 08; 09; 10; 11; 12; 13; 15; 16; 17; 18; 19; 20; 21; 22; 23; 24; 25; 26; 27; 28; 29; 30; 31; 32; 33; 34; 35; 36; 37; 38; 39; 40; 41; 42; 44; 45; 46; 47; 48; 49; 50; 51; 53; 54; 55; 56; 60; 64; 66; 68; 69; 72; 70; 74; and 78. Cannot be NULL.",
+        "Definition Update Date": "2020/08/15"
+      },
+      {
+        "Attribute Name": "State Name",
+        "Physical Column Name": "CMN_STATE_NM",
+        "User Friendly Names": "Common State Name; SiteCongressionalDistrictState; State; State (Component); State Name",
+        "Definition": "This attribute represents the state or territory name.",
+        "Data Restriction": "Public",
+        "Organization": "HRSA Data Warehouse",
+        "Update Frequency": "As Required",
+        "Data Type": "varchar(50)",
+        "Business Rule / Format": "None.",
+        "HDW Transformation": "This attribute is a common element which may be used in multiple data marts. At the time of a data mart refresh, this attribute is entered as a snapshot of the current state of the data and is not refreshed until the data mart is refreshed. Each data mart refresh is a snapshot in time.",
+        "Valid Values": "Expected values are alphabetic text strings representing the name of the state or territory. The valid values are: Foreign Country: Not Available; Alabama; Alaska; American Samoa; Arizona; Arkansas; California; Colorado; Connecticut; Delaware; District of Columbia; Federated States of Micronesia; Florida; Georgia; Guam; Hawaii; Idaho; Illinois; Indiana; Iowa; Kansas; Kentucky; Louisiana; Maine; Marshall Islands; Maryland; Massachusetts; Michigan; Minnesota; Mississippi; Missouri; Montana; Nebraska; Nevada; New Hampshire; New Jersey; New Mexico; New York; North Carolina; North Dakota; Northern Mariana Islands; Ohio; Oklahoma; Oregon; Pennsylvania; Puerto Rico; Republic of Palau; Rhode Island; South Carolina; South Dakota; Tennessee; Texas; U.S. Minor Islands; U.S. Virgin Islands; Utah; Vermont; Virginia; Washington; West Virginia; Wisconsin; and Wyoming. Can be NULL.",
+        "Definition Update Date": "2020/08/15"
+      },
+      {
+        "Attribute Name": "State FIPS and Congressional District Number Code",
+        "Physical Column Name": "CMN_STATE_FIPS_CONG_DIST_NUM",
+        "User Friendly Names": "Common State FIPS Code Congressional District Number; State FIPS and Congressional District Number Code; State FIPS Code and Congressional District Number; State FIPS Code Congressional District Number",
+        "Definition": "This attribute represents the concatenation of the State Federal Information Processing Standard (FIPS) and Congressional District Number Code in which the entity is located.",
+        "Data Restriction": "Public",
+        "Organization": "HRSA Data Warehouse",
+        "Update Frequency": "As Required",
+        "Data Type": "varchar(4)",
+        "Business Rule / Format": "None.",
+        "HDW Transformation": "(1) This attribute identifies the specific legal or administrative geographic area to which the entity (record) is located or associated. (2) This attribute is a common element which may be used in multiple data marts. At the time of a data mart refresh, this attribute is entered as a snapshot of the current state of the data and is not refreshed until the data mart is refreshed. Each data mart refresh is a snapshot in time.",
+        "Valid Values": "Expected values are four digit numeric text strings with leading zeros. For example, 0643. Can be NULL.",
+        "Definition Update Date": "2016/05/01"
+      },
+      {
+        "Attribute Name": "Congressional District Number",
+        "Physical Column Name": "CONG_DIST_NUM",
+        "User Friendly Names": "Congressional District Number; Congressional District",
+        "Definition": "This attribute represents the two (2) character numeric depiction of the Congressional District (if any) in a state or territory in which a geographic feature is located.",
+        "Data Restriction": "Public",
+        "Organization": "HRSA Data Warehouse",
+        "Update Frequency": "As Required",
+        "Data Type": "char(2)",
+        "Business Rule / Format": "None.",
+        "HDW Transformation": "This attribute is a common element which may be used in multiple data marts. At the time of a data mart refresh, this attribute is entered as a snapshot of the current state of the data and is not refreshed until the data mart is refreshed. Each data mart refresh is a snapshot in time.",
+        "Valid Values": "Expected values are two character numeric text strings. For States with more than one Congressional District, the value starts at 01 and increments by 1 for each additional Congressional District in the State. States that comprise only a single (voting) Congressional District have the value 00. Non-voting Districts (such as those in the District of Columbia and some U.S. Territories) have the value 98. Territories that do not have representation have the value 99. Can be NULL.",
+        "Definition Update Date": "2016/05/27"
+      },
+      {
+        "Attribute Name": "Congressional District Name",
+        "Physical Column Name": "CMN_CONG_DIST_NM",
+        "User Friendly Names": "Common Congressional District Name; Cong. District; Cong. District Name; Congressional District; Congressional District Name; SiteCongressionalDistrictName",
+        "Definition": "This attribute represents the name of the U.S. Congressional District.",
+        "Data Restriction": "Public",
+        "Organization": "U.S. House of Representatives",
+        "Update Frequency": "As Required",
+        "Data Type": "varchar(50)",
+        "Business Rule / Format": "None.",
+        "HDW Transformation": "(1) For states with two or more representatives in the U.S. House of Representatives, the Congressional District Name is created by concatenating the state name, the word \"District\", and the applicable Congressional District number. (2) For states with a single representative in the U.S. House of Representatives, the Congressional District Name is created by concatenating the state name and the words \"At Large\". (3) For the District of Columbia where there is special representation in the U.S. House of Representatives, the Congressional District Name is \"District of Columbia Delegate\". (4) For the U.S. territories where there is special representation in the U.S. House of Representatives, the Congressional District Name is created by concatenating the territory name and either the words \"Delegate\" or \"Resident Commissioner\" as appropriate. (5) For the territories where there is no representation in the U.S. House of Representatives the Congressional District Name is only the text \"(No Congressional Representation)\". (6) This attribute is a common element which may be used in multiple data marts. At the time of a data mart refresh, this attribute is entered as a snapshot of the current state of the data and is not refreshed until the data mart is refreshed. Each data mart refresh is a snapshot in time.",
+        "Valid Values": "Expected values are text strings for Congressional District names. For example, Alabama District 03. Can be NULL.",
+        "Definition Update Date": "2018/03/16"
+      },
+      {
+        "Attribute Name": "Congressional District Code",
+        "Physical Column Name": "CONG_DIST_CD",
+        "User Friendly Names": "Congressional District Code; Cong District; Congressional District",
+        "Definition": "This attribute represents the concatenation (combination) of the state abbreviation and congressional district number.",
+        "Data Restriction": "Public",
+        "Organization": "HRSA Data Warehouse",
+        "Update Frequency": "As Required",
+        "Data Type": "varchar(5)",
+        "Business Rule / Format": "None.",
+        "HDW Transformation": "Concatenation of the state abbreviation and the congressional district number.",
+        "Valid Values": "Expected values are four character alphabetic text strings representing a congressional district in a state. For example, DE00, PR98 or VA05. Can be NULL.",
+        "Definition Update Date": "2018/02/02"
+      },
+      {
+        "Attribute Name": "U.S. Congressional Representative Name",
+        "Physical Column Name": "REPRESENTATIVE_NM",
+        "User Friendly Names": "U.S. Congressional Representative Name; Congressional District Representative Name; Congressional Representative; Congressional Representative Name; Representative Name",
+        "Definition": "This attribute represents the name of the Congressional Representative for the Congressional District associated with the entity.",
+        "Data Restriction": "Public",
+        "Organization": "U.S. House of Representatives",
+        "Update Frequency": "Monthly",
+        "Data Type": "varchar(100)",
+        "Business Rule / Format": "None.",
+        "HDW Transformation": "This attribute is a common element which may be used in multiple data marts. At the time of a data mart refresh, this attribute is entered as a snapshot of the current state of the data and is not refreshed until the data mart is refreshed. Each data mart refresh is a snapshot in time.",
+        "Valid Values": "Expected values are text strings containing the name of the person and the format is First Name Middle Name Last Name, Suffix. For example, John Jacob Jingleheimer-Schmidt, III; Jane Q. Public; Mariel Hamm; or George Edward Pope. Can be NULL.",
+        "Definition Update Date": "2016/05/27"
+      },
+      {
+        "Attribute Name": "Name of U.S. Senator Number One",
+        "Physical Column Name": "US_SENATE_NM1",
+        "User Friendly Names": "U.S. Senator Name (1); Name of U.S. Senator; Name of U.S. Senator Number One; Senator Name (1 of 2); Senator Name (1); Senator Name(1); U.S. Senate Name (1); U.S. Senator",
+        "Definition": "This attribute represents the name of one of the two United States Senators for the state associated with the entity.",
+        "Data Restriction": "Public",
+        "Organization": "U.S. Senate",
+        "Update Frequency": "Monthly",
+        "Data Type": "varchar(100)",
+        "Business Rule / Format": "The District of Columbia and the U.S. territories and possessions do not have members in the U.S. Senate.",
+        "HDW Transformation": "This attribute is a common element which may be used in multiple data marts. At the time of a data mart refresh, this attribute is entered as a snapshot of the current state of the data and is not refreshed until the data mart is refreshed. Each data mart refresh is a snapshot in time.",
+        "Valid Values": "Expected values are text strings containing the name of the person and the format is First Name Middle Name Last Name, Suffix. For example, John Jacob Jingleheimer-Schmidt, III; Jane Q. Public; Mariel Hamm; or George Edward Pope. The District of Columbia and the U.S. territories and possessions do not have members in the U.S. Senate. Can be NULL.",
+        "Definition Update Date": "2018/03/16"
+      },
+      {
+        "Attribute Name": "Name of U.S. Senator Number Two",
+        "Physical Column Name": "US_SENATE_NM2",
+        "User Friendly Names": "U.S. Senator Name (2); Name of U.S. Senator; Name of U.S. Senator Number Two; Senator Name (2 of 2); Senator Name (2); Senator Name(2); U.S. Senate Name (2); U.S. Senator",
+        "Definition": "This attribute represents the name of one of the two United States Senators for the state associated with the entity.",
+        "Data Restriction": "Public",
+        "Organization": "U.S. Senate",
+        "Update Frequency": "Monthly",
+        "Data Type": "varchar(100)",
+        "Business Rule / Format": "The District of Columbia and the U.S. territories and possessions do not have members in the U.S. Senate.",
+        "HDW Transformation": "This attribute is a common element which may be used in multiple data marts. At the time of a data mart refresh, this attribute is entered as a snapshot of the current state of the data and is not refreshed until the data mart is refreshed. Each data mart refresh is a snapshot in time.",
+        "Valid Values": "Expected values are text strings containing the name of the person and the format is First Name Middle Name Last Name, Suffix. For example, John Jacob Jingleheimer-Schmidt, III; Jane Q. Public; Mariel Hamm; or George Edward Pope. The District of Columbia and the U.S. territories and possessions do not have members in the U.S. Senate. Can be NULL.",
+        "Definition Update Date": "2018/03/16"
+      },
+      {
+        "Attribute Name": "Data Warehouse Record Create Date",
+        "Physical Column Name": "DW_RECORD_CREATE_DT",
+        "User Friendly Names": "Data Warehouse Record Create Date; Data As-of-Date; DW Record Create Date; HDW Process Date; HRSA Data Warehouse Processing Date; SNAP; Snapshot; Snapshot Date",
+        "Definition": "This attribute represents the date on which the data was processed by the HRSA Data Warehouse.",
+        "Data Restriction": "Public",
+        "Organization": "HRSA Data Warehouse",
+        "Update Frequency": "As Required",
+        "Data Type": "varchar(30)",
+        "Business Rule / Format": "None.",
+        "HDW Transformation": "(1) System date on which the data set was refreshed. (2) This attribute is a common element which may be used in multiple data marts. At the time of a data mart refresh, this attribute is entered as a snapshot of the current state of the data and is not refreshed until the data mart is refreshed. Each data mart refresh is a snapshot in time.",
+        "Valid Values": "Expected values are date time where the time is the midnight or the zero hour. For example, 2013-10-15 00:00:00.000. Cannot be NULL.",
+        "Definition Update Date": "2022/07/19"
+      }
+    ]
+  },
+  "csv_profile": {
+    "row_count": 18407,
+    "column_count": 56,
+    "exact_duplicate_rows": 0,
+    "columns": [
+      {
+        "index": 0,
+        "name": "Health Center Type",
+        "inferred_type": "string",
+        "non_null_count": 18407,
+        "null_count": 0,
+        "null_pct": 0.0,
+        "unique_count": 2,
+        "max_length": 51,
+        "whitespace_padded_count": 0,
+        "sample_values": [
+          "Federally Qualified Health Center (FQHC)",
+          "Federally Qualified Health Center (FQHC)",
+          "Federally Qualified Health Center (FQHC)"
+        ]
+      },
+      {
+        "index": 1,
+        "name": "Health Center Number",
+        "inferred_type": "string",
+        "non_null_count": 18407,
+        "null_count": 0,
+        "null_pct": 0.0,
+        "unique_count": 1520,
+        "max_length": 10,
+        "whitespace_padded_count": 0,
+        "sample_values": [
+          "H80CS28356",
+          "H80CS00626",
+          "H80CS26606"
+        ]
+      },
+      {
+        "index": 2,
+        "name": "BHCMIS Organization Identification Number",
+        "inferred_type": "string",
+        "non_null_count": 18407,
+        "null_count": 0,
+        "null_pct": 0.0,
+        "unique_count": 1517,
+        "max_length": 8,
+        "whitespace_padded_count": 0,
+        "sample_values": [
+          "08E01132",
+          "024270",
+          "09E01014"
+        ]
+      },
+      {
+        "index": 3,
+        "name": "BPHC Assigned Number",
+        "inferred_type": "string",
+        "non_null_count": 18407,
+        "null_count": 0,
+        "null_pct": 0.0,
+        "unique_count": 18407,
+        "max_length": 14,
+        "whitespace_padded_count": 0,
+        "sample_values": [
+          "BPS-H80-015056",
+          "BPS-H80-015078",
+          "BPS-H80-038265"
+        ]
+      },
+      {
+        "index": 4,
+        "name": "Site Name",
+        "inferred_type": "string",
+        "non_null_count": 18407,
+        "null_count": 0,
+        "null_pct": 0.0,
+        "unique_count": 17554,
+        "max_length": 168,
+        "whitespace_padded_count": 0,
+        "sample_values": [
+          "Marillac Clinic-OUTREACH DAY CENTER",
+          "Family Health Center",
+          "Globe Clinic"
+        ]
+      },
+      {
+        "index": 5,
+        "name": "Site Address",
+        "inferred_type": "string",
+        "non_null_count": 18392,
+        "null_count": 15,
+        "null_pct": 0.08,
+        "unique_count": 16932,
+        "max_length": 85,
+        "whitespace_padded_count": 0,
+        "sample_values": [
+          "302 Pitkin Ave",
+          "1 Fordham Plz",
+          "415 W Baseline Spur"
+        ]
+      },
+      {
+        "index": 6,
+        "name": "Site City",
+        "inferred_type": "string",
+        "non_null_count": 18392,
+        "null_count": 15,
+        "null_pct": 0.08,
+        "unique_count": 4381,
+        "max_length": 25,
+        "whitespace_padded_count": 0,
+        "sample_values": [
+          "Grand Junction",
+          "Bronx",
+          "Globe"
+        ]
+      },
+      {
+        "index": 7,
+        "name": "Site State Abbreviation",
+        "inferred_type": "string",
+        "non_null_count": 18407,
+        "null_count": 0,
+        "null_pct": 0.0,
+        "unique_count": 60,
+        "max_length": 2,
+        "whitespace_padded_count": 0,
+        "sample_values": [
+          "CO",
+          "NY",
+          "AZ"
+        ]
+      },
+      {
+        "index": 8,
+        "name": "Site Postal Code",
+        "inferred_type": "string",
+        "non_null_count": 18385,
+        "null_count": 22,
+        "null_pct": 0.12,
+        "unique_count": 15782,
+        "max_length": 10,
+        "whitespace_padded_count": 0,
+        "sample_values": [
+          "81501-2415",
+          "10458-5871",
+          "85501"
+        ]
+      },
+      {
+        "index": 9,
+        "name": "Site Telephone Number",
+        "inferred_type": "string",
+        "non_null_count": 18390,
+        "null_count": 17,
+        "null_pct": 0.09,
+        "unique_count": 11189,
+        "max_length": 24,
+        "whitespace_padded_count": 0,
+        "sample_values": [
+          "970-200-1600",
+          "718-933-2400",
+          "833-431-4449"
+        ]
+      },
+      {
+        "index": 10,
+        "name": "Site Web Address",
+        "inferred_type": "string",
+        "non_null_count": 10372,
+        "null_count": 8035,
+        "null_pct": 43.65,
+        "unique_count": 2809,
+        "max_length": 138,
+        "whitespace_padded_count": 0,
+        "sample_values": [
+          "www.MarillacHealth.org",
+          "www.montefiore.org",
+          "www.hhwaz.org"
+        ]
+      },
+      {
+        "index": 11,
+        "name": "Operating Hours per Week",
+        "inferred_type": "float",
+        "non_null_count": 17664,
+        "null_count": 743,
+        "null_pct": 4.04,
+        "unique_count": 281,
+        "max_length": 6,
+        "whitespace_padded_count": 0,
+        "sample_values": [
+          "4.00",
+          "54.00",
+          "48.00"
+        ]
+      },
+      {
+        "index": 12,
+        "name": "Health Center Location Setting Identification Number",
+        "inferred_type": "integer",
+        "non_null_count": 18407,
+        "null_count": 0,
+        "null_pct": 0.0,
+        "unique_count": 7,
+        "max_length": 1,
+        "whitespace_padded_count": 0,
+        "sample_values": [
+          "7",
+          "7",
+          "7"
+        ]
+      },
+      {
+        "index": 13,
+        "name": "Health Center Service Delivery Site Location Setting Description",
+        "inferred_type": "string",
+        "non_null_count": 18407,
+        "null_count": 0,
+        "null_pct": 0.0,
+        "unique_count": 7,
+        "max_length": 22,
+        "whitespace_padded_count": 0,
+        "sample_values": [
+          "All Other Clinic Types",
+          "All Other Clinic Types",
+          "All Other Clinic Types"
+        ]
+      },
+      {
+        "index": 14,
+        "name": "Health Center Status Identification Number",
+        "inferred_type": "integer",
+        "non_null_count": 18407,
+        "null_count": 0,
+        "null_pct": 0.0,
+        "unique_count": 1,
+        "max_length": 1,
+        "whitespace_padded_count": 0,
+        "sample_values": [
+          "1",
+          "1",
+          "1"
+        ]
+      },
+      {
+        "index": 15,
+        "name": "Site Status Description",
+        "inferred_type": "string",
+        "non_null_count": 18407,
+        "null_count": 0,
+        "null_pct": 0.0,
+        "unique_count": 1,
+        "max_length": 6,
+        "whitespace_padded_count": 0,
+        "sample_values": [
+          "Active",
+          "Active",
+          "Active"
+        ]
+      },
+      {
+        "index": 16,
+        "name": "FQHC Site Medicare Billing Number",
+        "inferred_type": "string",
+        "non_null_count": 8415,
+        "null_count": 9992,
+        "null_pct": 54.28,
+        "unique_count": 8258,
+        "max_length": 41,
+        "whitespace_padded_count": 0,
+        "sample_values": [
+          "061006",
+          "341041",
+          "511869"
+        ]
+      },
+      {
+        "index": 17,
+        "name": "FQHC Site NPI Number",
+        "inferred_type": "string",
+        "non_null_count": 5869,
+        "null_count": 12538,
+        "null_pct": 68.12,
+        "unique_count": 5816,
+        "max_length": 10,
+        "whitespace_padded_count": 0,
+        "sample_values": [
+          "1093163800",
+          "1619342706",
+          "1225096027"
+        ]
+      },
+      {
+        "index": 18,
+        "name": "Health Center Location Identification Number",
+        "inferred_type": "integer",
+        "non_null_count": 18407,
+        "null_count": 0,
+        "null_pct": 0.0,
+        "unique_count": 3,
+        "max_length": 1,
+        "whitespace_padded_count": 0,
+        "sample_values": [
+          "1",
+          "1",
+          "1"
+        ]
+      },
+      {
+        "index": 19,
+        "name": "Health Center Location Type Description",
+        "inferred_type": "string",
+        "non_null_count": 18407,
+        "null_count": 0,
+        "null_pct": 0.0,
+        "unique_count": 3,
+        "max_length": 10,
+        "whitespace_padded_count": 0,
+        "sample_values": [
+          "Permanent",
+          "Permanent",
+          "Permanent"
+        ]
+      },
+      {
+        "index": 20,
+        "name": "Health Center Type Identification Number",
+        "inferred_type": "integer",
+        "non_null_count": 18407,
+        "null_count": 0,
+        "null_pct": 0.0,
+        "unique_count": 3,
+        "max_length": 1,
+        "whitespace_padded_count": 0,
+        "sample_values": [
+          "2",
+          "2",
+          "2"
+        ]
+      },
+      {
+        "index": 21,
+        "name": "Health Center Type Description",
+        "inferred_type": "string",
+        "non_null_count": 18407,
+        "null_count": 0,
+        "null_pct": 0.0,
+        "unique_count": 3,
+        "max_length": 36,
+        "whitespace_padded_count": 0,
+        "sample_values": [
+          "Service Delivery Site",
+          "Service Delivery Site",
+          "Service Delivery Site"
+        ]
+      },
+      {
+        "index": 22,
+        "name": "Health Center Operator Identification Number",
+        "inferred_type": "integer",
+        "non_null_count": 18407,
+        "null_count": 0,
+        "null_pct": 0.0,
+        "unique_count": 3,
+        "max_length": 1,
+        "whitespace_padded_count": 0,
+        "sample_values": [
+          "1",
+          "2",
+          "1"
+        ]
+      },
+      {
+        "index": 23,
+        "name": "Health Center Operator Description",
+        "inferred_type": "string",
+        "non_null_count": 18407,
+        "null_count": 0,
+        "null_pct": 0.0,
+        "unique_count": 3,
+        "max_length": 23,
+        "whitespace_padded_count": 0,
+        "sample_values": [
+          "Health Center/Applicant",
+          "Subrecipient",
+          "Health Center/Applicant"
+        ]
+      },
+      {
+        "index": 24,
+        "name": "Health Center Operating Schedule Identification Number",
+        "inferred_type": "integer",
+        "non_null_count": 18407,
+        "null_count": 0,
+        "null_pct": 0.0,
+        "unique_count": 3,
+        "max_length": 1,
+        "whitespace_padded_count": 0,
+        "sample_values": [
+          "0",
+          "0",
+          "0"
+        ]
+      },
+      {
+        "index": 25,
+        "name": "Health Center Operational Schedule Description",
+        "inferred_type": "string",
+        "non_null_count": 18407,
+        "null_count": 0,
+        "null_pct": 0.0,
+        "unique_count": 3,
+        "max_length": 9,
+        "whitespace_padded_count": 0,
+        "sample_values": [
+          "Unknown",
+          "Unknown",
+          "Unknown"
+        ]
+      },
+      {
+        "index": 26,
+        "name": "Health Center Operating Calendar Surrogate Key",
+        "inferred_type": "integer",
+        "non_null_count": 18407,
+        "null_count": 0,
+        "null_pct": 0.0,
+        "unique_count": 3,
+        "max_length": 1,
+        "whitespace_padded_count": 0,
+        "sample_values": [
+          "0",
+          "0",
+          "0"
+        ]
+      },
+      {
+        "index": 27,
+        "name": "Health Center Operating Calendar",
+        "inferred_type": "string",
+        "non_null_count": 18407,
+        "null_count": 0,
+        "null_pct": 0.0,
+        "unique_count": 3,
+        "max_length": 10,
+        "whitespace_padded_count": 0,
+        "sample_values": [
+          "Unknown",
+          "Unknown",
+          "Unknown"
+        ]
+      },
+      {
+        "index": 28,
+        "name": "Site Added to Scope this Date",
+        "inferred_type": "date",
+        "non_null_count": 18406,
+        "null_count": 1,
+        "null_pct": 0.01,
+        "unique_count": 4549,
+        "max_length": 10,
+        "whitespace_padded_count": 0,
+        "sample_values": [
+          "05/01/2015",
+          "05/03/2015",
+          "02/15/2024"
+        ]
+      },
+      {
+        "index": 29,
+        "name": "Health Center Name",
+        "inferred_type": "string",
+        "non_null_count": 18407,
+        "null_count": 0,
+        "null_pct": 0.0,
+        "unique_count": 1508,
+        "max_length": 89,
+        "whitespace_padded_count": 0,
+        "sample_values": [
+          "MARILLAC CLINIC, INC.",
+          "BRONX COMMUNITY HEALTH NETWORK, INC.",
+          "HORIZON HEALTH AND WELLNESS, INC."
+        ]
+      },
+      {
+        "index": 30,
+        "name": "Health Center Organization Street Address",
+        "inferred_type": "string",
+        "non_null_count": 18407,
+        "null_count": 0,
+        "null_pct": 0.0,
+        "unique_count": 1517,
+        "max_length": 47,
+        "whitespace_padded_count": 0,
+        "sample_values": [
+          "2333 N 6th St",
+          "1 Fordham Plz FL 11",
+          "625 North Plaza Drive"
+        ]
+      },
+      {
+        "index": 31,
+        "name": "Health Center Organization City",
+        "inferred_type": "string",
+        "non_null_count": 18407,
+        "null_count": 0,
+        "null_pct": 0.0,
+        "unique_count": 1072,
+        "max_length": 21,
+        "whitespace_padded_count": 0,
+        "sample_values": [
+          "Grand Junction",
+          "Bronx",
+          "Apache Junction"
+        ]
+      },
+      {
+        "index": 32,
+        "name": "Health Center Organization State",
+        "inferred_type": "string",
+        "non_null_count": 18407,
+        "null_count": 0,
+        "null_pct": 0.0,
+        "unique_count": 59,
+        "max_length": 2,
+        "whitespace_padded_count": 0,
+        "sample_values": [
+          "CO",
+          "NY",
+          "AZ"
+        ]
+      },
+      {
+        "index": 33,
+        "name": "Health Center Organization ZIP Code",
+        "inferred_type": "string",
+        "non_null_count": 18398,
+        "null_count": 9,
+        "null_pct": 0.05,
+        "unique_count": 1506,
+        "max_length": 10,
+        "whitespace_padded_count": 0,
+        "sample_values": [
+          "81501-2001",
+          "10458-5871",
+          "85120"
+        ]
+      },
+      {
+        "index": 34,
+        "name": "Grantee Organization Type Description",
+        "inferred_type": "string",
+        "non_null_count": 18407,
+        "null_count": 0,
+        "null_pct": 0.0,
+        "unique_count": 8,
+        "max_length": 40,
+        "whitespace_padded_count": 0,
+        "sample_values": [
+          "Corporate Entity, Federal Tax Exempt",
+          "Corporate Entity, Federal Tax Exempt",
+          "Corporate Entity, Federal Tax Exempt"
+        ]
+      },
+      {
+        "index": 35,
+        "name": "Geocoding Artifact Address Primary X Coordinate",
+        "inferred_type": "float",
+        "non_null_count": 18391,
+        "null_count": 16,
+        "null_pct": 0.09,
+        "unique_count": 16618,
+        "max_length": 13,
+        "whitespace_padded_count": 0,
+        "sample_values": [
+          "-108.56764736",
+          "-73.89004768",
+          "-110.77431530"
+        ]
+      },
+      {
+        "index": 36,
+        "name": "Geocoding Artifact Address Primary Y Coordinate",
+        "inferred_type": "float",
+        "non_null_count": 18391,
+        "null_count": 16,
+        "null_pct": 0.09,
+        "unique_count": 16620,
+        "max_length": 12,
+        "whitespace_padded_count": 0,
+        "sample_values": [
+          "39.06443403",
+          "40.86088304",
+          "33.37894925"
+        ]
+      },
+      {
+        "index": 37,
+        "name": "U.S. - Mexico Border 100 Kilometer Indicator",
+        "inferred_type": "string",
+        "non_null_count": 18407,
+        "null_count": 0,
+        "null_pct": 0.0,
+        "unique_count": 3,
+        "max_length": 1,
+        "whitespace_padded_count": 0,
+        "sample_values": [
+          "N",
+          "N",
+          "N"
+        ]
+      },
+      {
+        "index": 38,
+        "name": "U.S. - Mexico Border County Indicator",
+        "inferred_type": "string",
+        "non_null_count": 18378,
+        "null_count": 29,
+        "null_pct": 0.16,
+        "unique_count": 2,
+        "max_length": 1,
+        "whitespace_padded_count": 0,
+        "sample_values": [
+          "N",
+          "N",
+          "N"
+        ]
+      },
+      {
+        "index": 39,
+        "name": "State and County Federal Information Processing Standard Code",
+        "inferred_type": "integer",
+        "non_null_count": 18378,
+        "null_count": 29,
+        "null_pct": 0.16,
+        "unique_count": 2297,
+        "max_length": 5,
+        "whitespace_padded_count": 0,
+        "sample_values": [
+          "08077",
+          "36005",
+          "04007"
+        ]
+      },
+      {
+        "index": 40,
+        "name": "Complete County Name",
+        "inferred_type": "string",
+        "non_null_count": 18406,
+        "null_count": 1,
+        "null_pct": 0.01,
+        "unique_count": 1500,
+        "max_length": 37,
+        "whitespace_padded_count": 0,
+        "sample_values": [
+          "Mesa County",
+          "Bronx County",
+          "Gila County"
+        ]
+      },
+      {
+        "index": 41,
+        "name": "County Equivalent Name",
+        "inferred_type": "string",
+        "non_null_count": 18378,
+        "null_count": 29,
+        "null_pct": 0.16,
+        "unique_count": 1476,
+        "max_length": 30,
+        "whitespace_padded_count": 0,
+        "sample_values": [
+          "Mesa",
+          "Bronx",
+          "Gila"
+        ]
+      },
+      {
+        "index": 42,
+        "name": "County Description",
+        "inferred_type": "string",
+        "non_null_count": 18378,
+        "null_count": 29,
+        "null_pct": 0.16,
+        "unique_count": 10,
+        "max_length": 12,
+        "whitespace_padded_count": 18193,
+        "sample_values": [
+          "County",
+          "County",
+          "County"
+        ]
+      },
+      {
+        "index": 43,
+        "name": "HHS Region Code",
+        "inferred_type": "integer",
+        "non_null_count": 18393,
+        "null_count": 14,
+        "null_pct": 0.08,
+        "unique_count": 10,
+        "max_length": 2,
+        "whitespace_padded_count": 0,
+        "sample_values": [
+          "08",
+          "02",
+          "09"
+        ]
+      },
+      {
+        "index": 44,
+        "name": "HHS Region Name",
+        "inferred_type": "string",
+        "non_null_count": 18393,
+        "null_count": 14,
+        "null_pct": 0.08,
+        "unique_count": 10,
+        "max_length": 9,
+        "whitespace_padded_count": 0,
+        "sample_values": [
+          "Region 8",
+          "Region 2",
+          "Region 9"
+        ]
+      },
+      {
+        "index": 45,
+        "name": "State FIPS Code",
+        "inferred_type": "string",
+        "non_null_count": 18407,
+        "null_count": 0,
+        "null_pct": 0.0,
+        "unique_count": 60,
+        "max_length": 2,
+        "whitespace_padded_count": 0,
+        "sample_values": [
+          "08",
+          "36",
+          "04"
+        ]
+      },
+      {
+        "index": 46,
+        "name": "State Name",
+        "inferred_type": "string",
+        "non_null_count": 18407,
+        "null_count": 0,
+        "null_pct": 0.0,
+        "unique_count": 60,
+        "max_length": 30,
+        "whitespace_padded_count": 0,
+        "sample_values": [
+          "Colorado",
+          "New York",
+          "Arizona"
+        ]
+      },
+      {
+        "index": 47,
+        "name": "State FIPS and Congressional District Number Code",
+        "inferred_type": "string",
+        "non_null_count": 18407,
+        "null_count": 0,
+        "null_pct": 0.0,
+        "unique_count": 442,
+        "max_length": 4,
+        "whitespace_padded_count": 0,
+        "sample_values": [
+          "0803",
+          "3615",
+          "0402"
+        ]
+      },
+      {
+        "index": 48,
+        "name": "Congressional District Number",
+        "inferred_type": "integer",
+        "non_null_count": 18407,
+        "null_count": 0,
+        "null_pct": 0.0,
+        "unique_count": 56,
+        "max_length": 2,
+        "whitespace_padded_count": 22,
+        "sample_values": [
+          "03",
+          "15",
+          "02"
+        ]
+      },
+      {
+        "index": 49,
+        "name": "Congressional District Name",
+        "inferred_type": "string",
+        "non_null_count": 18407,
+        "null_count": 0,
+        "null_pct": 0.0,
+        "unique_count": 440,
+        "max_length": 33,
+        "whitespace_padded_count": 0,
+        "sample_values": [
+          "Colorado District 03",
+          "New York District 15",
+          "Arizona District 02"
+        ]
+      },
+      {
+        "index": 50,
+        "name": "Congressional District Code",
+        "inferred_type": "string",
+        "non_null_count": 18407,
+        "null_count": 0,
+        "null_pct": 0.0,
+        "unique_count": 444,
+        "max_length": 5,
+        "whitespace_padded_count": 22,
+        "sample_values": [
+          "CO-03",
+          "NY-15",
+          "AZ-02"
+        ]
+      },
+      {
+        "index": 51,
+        "name": "U.S. Congressional Representative Name",
+        "inferred_type": "string",
+        "non_null_count": 18381,
+        "null_count": 26,
+        "null_pct": 0.14,
+        "unique_count": 439,
+        "max_length": 30,
+        "whitespace_padded_count": 0,
+        "sample_values": [
+          "Jeff Hurd",
+          "Ritchie Torres",
+          "Elijah Crane"
+        ]
+      },
+      {
+        "index": 52,
+        "name": "Name of U.S. Senator Number One",
+        "inferred_type": "string",
+        "non_null_count": 18119,
+        "null_count": 288,
+        "null_pct": 1.56,
+        "unique_count": 51,
+        "max_length": 22,
+        "whitespace_padded_count": 0,
+        "sample_values": [
+          "Michael F. Bennet",
+          "Charles E. Schumer",
+          "Kyrsten Sinema"
+        ]
+      },
+      {
+        "index": 53,
+        "name": "Name of U.S. Senator Number Two",
+        "inferred_type": "string",
+        "non_null_count": 18119,
+        "null_count": 288,
+        "null_pct": 1.56,
+        "unique_count": 51,
+        "max_length": 21,
+        "whitespace_padded_count": 0,
+        "sample_values": [
+          "John W. Hickenlooper",
+          "Kirsten E. Gillibrand",
+          "Ruben Gallego"
+        ]
+      },
+      {
+        "index": 54,
+        "name": "Data Warehouse Record Create Date",
+        "inferred_type": "date",
+        "non_null_count": 18407,
+        "null_count": 0,
+        "null_pct": 0.0,
+        "unique_count": 1,
+        "max_length": 10,
+        "whitespace_padded_count": 0,
+        "sample_values": [
+          "04/17/2025",
+          "04/17/2025",
+          "04/17/2025"
+        ]
+      },
+      {
+        "index": 55,
+        "name": "Unnamed: 55",
+        "inferred_type": "empty",
+        "non_null_count": 0,
+        "null_count": 18407,
+        "null_pct": 100.0,
+        "unique_count": 0,
+        "max_length": 0,
+        "whitespace_padded_count": 0,
+        "sample_values": []
+      }
+    ],
+    "key_analysis": {
+      "BPHC Assigned Number": {
+        "non_null_count": 18407,
+        "null_count": 0,
+        "unique_count": 18407,
+        "is_unique_non_null": true,
+        "duplicate_values_count": 0
+      },
+      "Health Center Number": {
+        "non_null_count": 18407,
+        "null_count": 0,
+        "unique_count": 1520,
+        "is_unique_non_null": false,
+        "duplicate_values_count": 16887
+      },
+      "BHCMIS Organization Identification Number": {
+        "non_null_count": 18407,
+        "null_count": 0,
+        "unique_count": 1517,
+        "is_unique_non_null": false,
+        "duplicate_values_count": 16890
+      },
+      "FQHC Site NPI Number": {
+        "non_null_count": 5869,
+        "null_count": 12538,
+        "unique_count": 5816,
+        "is_unique_non_null": false,
+        "duplicate_values_count": 53
+      },
+      "FQHC Site Medicare Billing Number": {
+        "non_null_count": 8415,
+        "null_count": 9992,
+        "unique_count": 8258,
+        "is_unique_non_null": false,
+        "duplicate_values_count": 157
+      },
+      "Site Name": {
+        "non_null_count": 18407,
+        "null_count": 0,
+        "unique_count": 17554,
+        "is_unique_non_null": false,
+        "duplicate_values_count": 853
+      },
+      "State and County Federal Information Processing Standard Code": {
+        "non_null_count": 18378,
+        "null_count": 29,
+        "unique_count": 2297,
+        "is_unique_non_null": false,
+        "duplicate_values_count": 16081
+      }
+    },
+    "categorical_distributions": {
+      "Health Center Type": {
+        "Federally Qualified Health Center (FQHC)": 17618,
+        "Federally Qualified Health Center (FQHC) Look-Alike": 789
+      },
+      "Site Status Description": {
+        "Active": 18407
+      },
+      "Health Center Location Type Description": {
+        "Permanent": 14887,
+        "Seasonal": 2243,
+        "Mobile Van": 1277
+      },
+      "Health Center Type Description": {
+        "Service Delivery Site": 15759,
+        "Administrative/Service Delivery Site": 1422,
+        "Administrative": 1226
+      },
+      "Health Center Service Delivery Site Location Setting Description": {
+        "All Other Clinic Types": 13261,
+        "School": 4505,
+        "Unknown": 512,
+        "Hospital": 81,
+        "Nursing Home": 26,
+        "Domestic Violence": 14,
+        "Correctional Facility": 8
+      },
+      "Health Center Operator Description": {
+        "Health Center/Applicant": 18050,
+        "Subrecipient": 209,
+        "Contractor": 148
+      },
+      "Health Center Operational Schedule Description": {
+        "Unknown": 12493,
+        "Full-Time": 5097,
+        "Part-Time": 817
+      },
+      "Health Center Operating Calendar": {
+        "Unknown": 12437,
+        "Year-Round": 5593,
+        "Seasonal": 377
+      },
+      "Grantee Organization Type Description": {
+        "Corporate Entity, Federal Tax Exempt": 16319,
+        "U.S. Government Entity": 986,
+        "NA": 789,
+        "Other": 191,
+        "Corporate Entity, Not Federal Tax Exempt": 83,
+        "Foreign Government": 24,
+        "International Organization": 9,
+        "Partnership": 6
+      },
+      "U.S. - Mexico Border 100 Kilometer Indicator": {
+        "N": 17851,
+        "Y": 554,
+        "U": 2
+      },
+      "U.S. - Mexico Border County Indicator": {
+        "N": 17780,
+        "Y": 598,
+        "<NULL>": 29
+      },
+      "HHS Region Name": {
+        "Region 4": 3783,
+        "Region 9": 3424,
+        "Region 5": 2438,
+        "Region 6": 2057,
+        "Region 3": 1489,
+        "Region 10": 1250,
+        "Region 1": 1229,
+        "Region 2": 1221,
+        "Region 7": 867,
+        "Region 8": 635,
+        "<NULL>": 14
+      }
+    },
+    "state_count": 60,
+    "top_10_states": [
+      [
+        "California",
+        2873
+      ],
+      [
+        "New York",
+        882
+      ],
+      [
+        "Texas",
+        823
+      ],
+      [
+        "Florida",
+        808
+      ],
+      [
+        "North Carolina",
+        744
+      ],
+      [
+        "Kentucky",
+        669
+      ],
+      [
+        "Ohio",
+        599
+      ],
+      [
+        "Illinois",
+        533
+      ],
+      [
+        "West Virginia",
+        516
+      ],
+      [
+        "Louisiana",
+        485
+      ]
+    ],
+    "snapshot_dates": {
+      "04/17/2025": 18407
+    },
+    "operating_hours_stats": {
+      "count": 17664,
+      "min": 0.0,
+      "max": 168.0,
+      "mean": 39.04,
+      "median": 40.0,
+      "zero_count": 5,
+      "negative_count": 0,
+      "gt_168_count": 0,
+      "invalid_count": 0
+    },
+    "site_added_date_stats": {
+      "count": 18406,
+      "min_date": "1966-01-01",
+      "max_date": "2025-04-15",
+      "invalid_count": 0,
+      "by_year": {
+        "1966": 5,
+        "1967": 7,
+        "1968": 12,
+        "1969": 7,
+        "1970": 32,
+        "1971": 19,
+        "1972": 41,
+        "1973": 35,
+        "1974": 23,
+        "1975": 30,
+        "1976": 46,
+        "1977": 41,
+        "1978": 63,
+        "1979": 62,
+        "1980": 52,
+        "1981": 33,
+        "1982": 34,
+        "1983": 28,
+        "1984": 31,
+        "1985": 51,
+        "1986": 46,
+        "1987": 70,
+        "1988": 59,
+        "1989": 23,
+        "1990": 77,
+        "1991": 46,
+        "1992": 61,
+        "1993": 78,
+        "1994": 111,
+        "1995": 117,
+        "1996": 84,
+        "1997": 91,
+        "1998": 101,
+        "1999": 90,
+        "2000": 138,
+        "2001": 149,
+        "2002": 186,
+        "2003": 176,
+        "2004": 184,
+        "2005": 200,
+        "2006": 205,
+        "2007": 261,
+        "2008": 242,
+        "2009": 481,
+        "2010": 333,
+        "2011": 321,
+        "2012": 502,
+        "2013": 634,
+        "2014": 546,
+        "2015": 986,
+        "2016": 822,
+        "2017": 866,
+        "2018": 1040,
+        "2019": 1343,
+        "2020": 1024,
+        "2021": 1373,
+        "2022": 1385,
+        "2023": 1620,
+        "2024": 1439,
+        "2025": 244
+      }
+    },
+    "coordinate_stats": {
+      "valid_count": 18391,
+      "x_min": -176.63946362,
+      "x_max": 166.412,
+      "y_min": -14.319,
+      "y_max": 68.35017499,
+      "zero_zero_count": 0,
+      "invalid_count": 0
+    },
+    "border_pair_distribution": {
+      "N | N": 17776,
+      "Y | Y": 550,
+      "N | Y": 48,
+      "N | <NULL>": 27,
+      "Y | N": 4,
+      "U | <NULL>": 2
+    },
+    "functional_dependency_checks": {
+      "hc_number_multi_name": 0,
+      "hc_number_multi_bhcmis": 0,
+      "hc_number_multi_type": 0,
+      "fips_multi_county": 0,
+      "fips_multi_state": 0
+    }
+  }
+}

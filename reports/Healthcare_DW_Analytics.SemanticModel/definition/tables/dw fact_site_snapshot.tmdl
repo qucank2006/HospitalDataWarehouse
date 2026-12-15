@@ -1,0 +1,245 @@
+table 'dw fact_site_snapshot'
+	lineageTag: e6256a84-bf0e-46db-88a1-5f7a475b16aa
+
+	measure 'Sites Added' = SUM('dw fact_expansion'[sites_added_count])
+		formatString: #,##0
+		lineageTag: fca848d1-28e1-4cac-ba83-b950ad5ea74f
+
+	measure 'Border 100km Sites' =
+			CALCULATE(
+			    SUM('dw fact_site_snapshot'[is_border_100km]),
+			    USERELATIONSHIP('dw fact_site_snapshot'[site_key], 'dw dim_site'[site_key])
+			)
+		formatString: #,##0
+		lineageTag: 3b784313-6f85-4312-ad13-4f002ff04968
+
+	measure 'Total Sites Display' =
+			
+			FORMAT(
+			    [Total Sites],
+			    "#,##0"
+			)
+		lineageTag: 28eec4cc-1d29-4681-aa29-dff93e60997b
+
+	measure 'Sites Missing Hours' =
+			CALCULATE(
+			    COUNTROWS('dw fact_site_snapshot'),
+			    ISBLANK('dw fact_site_snapshot'[operating_hours_per_week]),
+			    USERELATIONSHIP('dw fact_site_snapshot'[site_key], 'dw dim_site'[site_key])
+			)
+		formatString: #,##0
+		lineageTag: 11a2b3c4-d5e6-4f7a-8b9c-0d1e2f3a4b5c
+
+	measure 'Sites With Zero Hours' =
+			CALCULATE(
+			    SUM('dw fact_site_snapshot'[is_zero_hours]),
+			    USERELATIONSHIP('dw fact_site_snapshot'[site_key], 'dw dim_site'[site_key])
+			)
+		formatString: #,##0
+		lineageTag: 22b3c4d5-e6f7-4a8b-9c0d-1e2f3a4b5c6d
+
+	measure 'Sites With Valid Coordinates' =
+			CALCULATE(
+			    SUM('dw fact_site_snapshot'[has_valid_coordinates]),
+			    USERELATIONSHIP('dw fact_site_snapshot'[site_key], 'dw dim_site'[site_key])
+			)
+		formatString: #,##0
+		lineageTag: 33c4d5e6-f7a8-4b9c-0d1e-2f3a4b5c6d7e
+
+	measure 'Number of States' =
+			CALCULATE(
+			    DISTINCTCOUNT('dw dim_region'[state_name]),
+			    'dw fact_site_snapshot',
+			    USERELATIONSHIP('dw fact_site_snapshot'[site_key], 'dw dim_site'[site_key])
+			)
+		formatString: #,##0
+		lineageTag: 44d5e6f7-a8b9-4c0d-1e2f-3a4b5c6d7e8f
+
+	measure 'Number of HHS Regions' =
+			CALCULATE(
+			    DISTINCTCOUNT('dw dim_region'[hhs_region_name]),
+			    'dw fact_site_snapshot',
+			    USERELATIONSHIP('dw fact_site_snapshot'[site_key], 'dw dim_site'[site_key])
+			)
+		formatString: #,##0
+		lineageTag: 55e6f7a8-b9c0-4d1e-2f3a-4b5c6d7e8f9a
+
+	measure 'Number of Counties' =
+			CALCULATE(
+			    DISTINCTCOUNT('dw dim_region'[state_county_fips]),
+			    'dw fact_site_snapshot',
+			    USERELATIONSHIP('dw fact_site_snapshot'[site_key], 'dw dim_site'[site_key])
+			)
+		formatString: #,##0
+		lineageTag: 66f7a8b9-c0d1-4e2f-3a4b-5c6d7e8f9a0b
+
+	measure 'Non-Border 100km Sites' =
+			CALCULATE(
+			    COUNTROWS('dw fact_site_snapshot'),
+			    'dw fact_site_snapshot'[is_border_100km] = 0,
+			    USERELATIONSHIP('dw fact_site_snapshot'[site_key], 'dw dim_site'[site_key])
+			)
+		formatString: #,##0
+		lineageTag: 77a8b9c0-d1e2-4f3a-4b5c-6d7e8f9a0b1c
+
+	measure 'Border County Sites' =
+			CALCULATE(
+			    SUM('dw fact_site_snapshot'[is_border_county]),
+			    USERELATIONSHIP('dw fact_site_snapshot'[site_key], 'dw dim_site'[site_key])
+			)
+		formatString: #,##0
+		lineageTag: 88b9c0d1-e2f3-4a4b-5c6d-7e8f9a0b1c2d
+
+	measure 'Non-Border County Sites' =
+			CALCULATE(
+			    COUNTROWS('dw fact_site_snapshot'),
+			    'dw fact_site_snapshot'[is_border_county] = 0,
+			    'dw dim_region'[border_county_indicator] <> "Unknown",
+			    USERELATIONSHIP('dw fact_site_snapshot'[site_key], 'dw dim_site'[site_key])
+			)
+		formatString: #,##0
+		lineageTag: 99c0d1e2-f3a4-4b5c-6d7e-8f9a0b1c2d3e
+
+	column site_snapshot_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 85aa2448-64df-4e26-9dde-de8c2ac5b3f1
+		summarizeBy: sum
+		sourceColumn: site_snapshot_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column site_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 3992eda2-a11b-4b0e-8e70-f4af4decebb4
+		summarizeBy: sum
+		sourceColumn: site_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column health_center_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 29d9b183-5302-4aba-89ae-1a33c622b85e
+		summarizeBy: none
+		sourceColumn: health_center_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column region_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 3fa2e050-5c1b-4f94-9da3-a1c16fb6d4d3
+		summarizeBy: none
+		sourceColumn: region_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column operator_type_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 256bc85e-23c0-41ba-a56a-35f5ed5ffced
+		summarizeBy: none
+		sourceColumn: operator_type_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column snapshot_date_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 4dab9a9a-e1c9-4081-bfd9-7b6a649f32bf
+		summarizeBy: none
+		sourceColumn: snapshot_date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column site_count
+		dataType: int64
+		formatString: 0
+		lineageTag: f2e7cbca-7c9b-40c0-89f5-161a5440280b
+		summarizeBy: sum
+		sourceColumn: site_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column operating_hours_per_week
+		dataType: double
+		lineageTag: 36645bdf-b208-406c-9063-4b9bd2c461da
+		summarizeBy: sum
+		sourceColumn: operating_hours_per_week
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column has_operating_hours
+		dataType: int64
+		formatString: 0
+		lineageTag: dbaa8810-0f0a-405f-9d01-b1ced9e297ef
+		summarizeBy: sum
+		sourceColumn: has_operating_hours
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_zero_hours
+		dataType: int64
+		formatString: 0
+		lineageTag: af85d3a7-53ff-4037-8c4b-a5a0c0967a1c
+		summarizeBy: sum
+		sourceColumn: is_zero_hours
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_border_100km
+		dataType: int64
+		formatString: 0
+		lineageTag: f5bdc673-f831-40f6-9792-22b27905f0d9
+		summarizeBy: sum
+		sourceColumn: is_border_100km
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_border_county
+		dataType: int64
+		formatString: 0
+		lineageTag: 38034806-e1e9-4ca4-9ac4-1b4bdcdf2122
+		summarizeBy: sum
+		sourceColumn: is_border_county
+
+		annotation SummarizationSetBy = Automatic
+
+	column has_valid_coordinates
+		dataType: int64
+		formatString: 0
+		lineageTag: fba02174-3528-46f4-bd63-bc97810c3f89
+		summarizeBy: sum
+		sourceColumn: has_valid_coordinates
+
+		annotation SummarizationSetBy = Automatic
+
+	column loaded_at
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 8ae35bd5-d2ce-4451-b7b1-449445155df9
+		summarizeBy: none
+		sourceColumn: loaded_at
+
+		variation Variation
+			isDefault
+			relationship: 2c010c89-92a7-456b-8718-56386b6c254c
+			defaultHierarchy: LocalDateTable_05a7143a-c43f-4afd-8eaf-31be8906dd76.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'dw fact_site_snapshot' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("127.0.0.1:5432", "healthcare_dw"),
+				    dw_fact_site_snapshot = Source{[Schema="dw",Item="fact_site_snapshot"]}[Data]
+				in
+				    dw_fact_site_snapshot
+
+	annotation PBI_ResultType = Table
+

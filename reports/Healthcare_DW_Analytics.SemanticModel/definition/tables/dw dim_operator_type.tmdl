@@ -1,0 +1,53 @@
+table 'dw dim_operator_type'
+	lineageTag: fe37f07f-8d22-422a-82cc-8d77f690bccd
+
+	column operator_type_key
+		dataType: int64
+		formatString: 0
+		lineageTag: cfe47297-1a63-4286-880c-56687e07e77d
+		summarizeBy: none
+		sourceColumn: operator_type_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column operator_id
+		dataType: string
+		lineageTag: 836f9d9c-2ee1-4c56-9651-35d21fc2adff
+		summarizeBy: none
+		sourceColumn: operator_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column operator_desc
+		dataType: string
+		lineageTag: 0de9ffc1-a352-4df1-861b-f6588cdea9e0
+		summarizeBy: none
+		sourceColumn: operator_desc
+
+		annotation SummarizationSetBy = Automatic
+
+	column created_at
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 98e19376-bf51-4f2e-bc03-4cc276d414f0
+		summarizeBy: none
+		sourceColumn: created_at
+
+		variation Variation
+			isDefault
+			relationship: 42f4ce90-b08e-4bf1-a139-6c50de87739d
+			defaultHierarchy: LocalDateTable_0cbfc1ce-8cb1-4118-9cf1-e63892354df0.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'dw dim_operator_type' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("127.0.0.1:5432", "healthcare_dw"),
+				    dw_dim_operator_type = Source{[Schema="dw",Item="dim_operator_type"]}[Data]
+				in
+				    dw_dim_operator_type
+
+	annotation PBI_ResultType = Table
+

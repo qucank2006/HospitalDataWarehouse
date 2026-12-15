@@ -1,0 +1,125 @@
+table 'dw dim_region'
+	lineageTag: ddf0096c-77b9-4612-bb13-d1661ffbeaa4
+
+	column region_key
+		dataType: int64
+		formatString: 0
+		lineageTag: fae58898-a187-4f64-9f7d-47b6fcd0a33d
+		summarizeBy: none
+		sourceColumn: region_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column state_county_fips
+		dataType: string
+		lineageTag: 93a9321c-e941-4157-963c-48e9e3fda6f3
+		summarizeBy: none
+		sourceColumn: state_county_fips
+
+		annotation SummarizationSetBy = Automatic
+
+	column state_fips_code
+		dataType: string
+		lineageTag: 71130c13-0c96-4a97-be2d-d5bbf212161f
+		summarizeBy: none
+		sourceColumn: state_fips_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column state_name
+		dataType: string
+		lineageTag: 7c54f2ad-2600-4836-8cb2-48eeb3ee73a3
+		summarizeBy: none
+		sourceColumn: state_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column state_abbr
+		dataType: string
+		lineageTag: cbd3b85e-9185-4165-b5cf-e88bcf41bf30
+		summarizeBy: none
+		sourceColumn: state_abbr
+
+		annotation SummarizationSetBy = Automatic
+
+	column complete_county_name
+		dataType: string
+		lineageTag: bbbd6445-54b8-4146-91ee-4c131b3560f9
+		summarizeBy: none
+		sourceColumn: complete_county_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column county_equivalent_name
+		dataType: string
+		lineageTag: dfedf602-33ab-4419-8baf-5f10c216879b
+		summarizeBy: none
+		sourceColumn: county_equivalent_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column county_desc
+		dataType: string
+		lineageTag: e641ccee-f9fc-4527-b893-9c11eba0e8fd
+		summarizeBy: none
+		sourceColumn: county_desc
+
+		annotation SummarizationSetBy = Automatic
+
+	column hhs_region_code
+		dataType: string
+		lineageTag: 2fbb73a8-d29b-47ce-91a0-08579df51940
+		summarizeBy: none
+		sourceColumn: hhs_region_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column hhs_region_name
+		dataType: string
+		lineageTag: 76060f88-fe51-4a69-a243-f8cb3248722c
+		summarizeBy: none
+		sourceColumn: hhs_region_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column border_100km_indicator
+		dataType: string
+		lineageTag: af3100f1-b623-4062-b0c8-1b329be2213a
+		summarizeBy: none
+		sourceColumn: border_100km_indicator
+
+		annotation SummarizationSetBy = Automatic
+
+	column border_county_indicator
+		dataType: string
+		lineageTag: faa4e021-4bf5-46e3-b089-5e6f21fcd1c1
+		summarizeBy: none
+		sourceColumn: border_county_indicator
+
+		annotation SummarizationSetBy = Automatic
+
+	column created_at
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: d287cddc-5df3-43fc-aadf-d1ec85d8a3df
+		summarizeBy: none
+		sourceColumn: created_at
+
+		variation Variation
+			isDefault
+			relationship: e83a6318-ad0f-4283-9542-230de5fc3620
+			defaultHierarchy: LocalDateTable_f982709c-ca6e-4e28-906d-2eb74d0ce24e.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'dw dim_region' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("127.0.0.1:5432", "healthcare_dw"),
+				    dw_dim_region = Source{[Schema="dw",Item="dim_region"]}[Data]
+				in
+				    dw_dim_region
+
+	annotation PBI_ResultType = Table
+

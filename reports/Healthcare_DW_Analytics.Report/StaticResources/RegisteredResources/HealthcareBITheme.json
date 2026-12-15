@@ -1,0 +1,64 @@
+{
+  "name": "HealthcareBITheme",
+  "dataColors": [
+    "#17365D",
+    "#2878B5",
+    "#16A6A1",
+    "#55B8A9",
+    "#3B82F6",
+    "#0F766E",
+    "#64748B",
+    "#94A3B8"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#263445",
+  "tableAccent": "#17365D",
+  "textClasses": {
+    "callout": {
+      "fontSize": 28,
+      "fontFace": "Segoe UI",
+      "color": "#17365D"
+    },
+    "title": {
+      "fontSize": 12,
+      "fontFace": "Segoe UI",
+      "color": "#17365D"
+    },
+    "header": {
+      "fontSize": 11,
+      "fontFace": "Segoe UI",
+      "color": "#263445"
+    },
+    "label": {
+      "fontSize": 10,
+      "fontFace": "Segoe UI",
+      "color": "#718096"
+    }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [
+          {
+            "color": {
+              "solid": {
+                "color": "#FFFFFF"
+              }
+            }
+          }
+        ],
+        "border": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#E2E8F0"
+              }
+            },
+            "radius": 8
+          }
+        ]
+      }
+    }
+  }
+}

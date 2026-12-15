@@ -1,0 +1,147 @@
+table 'dw dim_calendar'
+	lineageTag: e1b4924e-5737-4509-a763-d7679873c83e
+
+	measure 'Total Health Centers Display' =
+			
+			FORMAT(
+			    [Total Health Centers],
+			    "#,##0"
+			)
+		lineageTag: 33eb5384-d3f6-488d-9f2d-d71e9690e089
+
+	measure 'Total Health Centers' =
+			CALCULATE(
+			    DISTINCTCOUNT('dw fact_site_snapshot'[health_center_key]),
+			    USERELATIONSHIP('dw fact_site_snapshot'[site_key], 'dw dim_site'[site_key])
+			)
+		formatString: #,##0
+		lineageTag: 64c0238b-7cba-43cb-ad07-f0bcba969a38
+
+	measure 'Total Sites' =
+			CALCULATE(
+			    SUM('dw fact_site_snapshot'[site_count]),
+			    USERELATIONSHIP('dw fact_site_snapshot'[site_key], 'dw dim_site'[site_key])
+			)
+		formatString: #,##0
+		lineageTag: da13b6a9-58fb-427c-8a9c-e486f14e8e7e
+
+	measure 'Sites With Hours' =
+			CALCULATE(
+			    SUM('dw fact_site_snapshot'[has_operating_hours]),
+			    USERELATIONSHIP('dw fact_site_snapshot'[site_key], 'dw dim_site'[site_key])
+			)
+		formatString: #,##0
+		lineageTag: a4256dd7-b6fd-4525-8c7d-8ddaf08ae434
+
+	measure 'Avg Operating Hours' =
+			CALCULATE(
+			    AVERAGE('dw fact_site_snapshot'[operating_hours_per_week]),
+			    USERELATIONSHIP('dw fact_site_snapshot'[site_key], 'dw dim_site'[site_key])
+			)
+		formatString: 0.00
+		lineageTag: d746c58b-8e4d-4bdd-bf51-2239480b6bab
+
+	column date_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 8be1ba48-18b8-45b7-9ba0-786841b91a08
+		summarizeBy: none
+		sourceColumn: date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column full_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: cb9d08e6-e1e8-444c-acbe-254dde4dfc7e
+		summarizeBy: none
+		sourceColumn: full_date
+
+		variation Variation
+			isDefault
+			relationship: 1e5a4ee3-257d-40d8-9231-91e6e72187ee
+			defaultHierarchy: LocalDateTable_0624cb0d-06dc-48f4-be6d-69708080db26.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column year
+		dataType: int64
+		formatString: 0
+		lineageTag: 14bb7092-87c7-43ed-9f73-e4f0207f036a
+		summarizeBy: sum
+		sourceColumn: year
+
+		annotation SummarizationSetBy = Automatic
+
+	column quarter
+		dataType: int64
+		formatString: 0
+		lineageTag: f2193924-6855-48de-acde-0b0621b3ff3e
+		summarizeBy: sum
+		sourceColumn: quarter
+
+		annotation SummarizationSetBy = Automatic
+
+	column month
+		dataType: int64
+		formatString: 0
+		lineageTag: 6b3a0afb-1ab8-4be6-9ff0-ae022aaa6704
+		summarizeBy: sum
+		sourceColumn: month
+
+		annotation SummarizationSetBy = Automatic
+
+	column month_name
+		dataType: string
+		lineageTag: 4032af3a-e315-4cdf-8ee9-eac45084b101
+		summarizeBy: none
+		sourceColumn: month_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column day
+		dataType: int64
+		formatString: 0
+		lineageTag: 7bfca287-8ab3-44cb-a5fb-ffa33b896eb7
+		summarizeBy: sum
+		sourceColumn: day
+
+		annotation SummarizationSetBy = Automatic
+
+	column day_of_week
+		dataType: int64
+		formatString: 0
+		lineageTag: fde07eb8-c7c1-4a6d-8b6e-e230effa4049
+		summarizeBy: sum
+		sourceColumn: day_of_week
+
+		annotation SummarizationSetBy = Automatic
+
+	column day_name
+		dataType: string
+		lineageTag: e43822bc-2ae7-48ac-bc9b-033e1f5ce66c
+		summarizeBy: none
+		sourceColumn: day_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column decade
+		dataType: int64
+		formatString: 0
+		lineageTag: 0ad208ac-cf6f-445d-95a5-6c7b83debd21
+		summarizeBy: sum
+		sourceColumn: decade
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'dw dim_calendar' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("127.0.0.1:5432", "healthcare_dw"),
+				    dw_dim_calendar = Source{[Schema="dw",Item="dim_calendar"]}[Data]
+				in
+				    dw_dim_calendar
+
